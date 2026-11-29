@@ -26,4 +26,4 @@
 
 ---
 
-![](assets/bomb/bomb.jpg)
+![](assets/preview/img_bomb.jpg)
