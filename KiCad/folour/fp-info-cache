@@ -1,4 +1,4 @@
-25335529957432889
+26845643546311917
 Audio_Module
 Reverb_BTDR-1H
 Digital Reverberation Unit, http://www.belton.co.kr/inc/downfile.php?seq=17&file=pdf (footprint from http://www.uk-electronic.de/PDF/BTDR-1.pdf)
@@ -68557,6 +68557,62 @@ net tie
 0
 4
 4
+New_Library
+3x4_Keypad
+
+
+0
+7
+7
+New_Library
+4_Digits_7Seg
+4 digit 7 segment green LED, http://www.kingbright.com/attachments/file/psearch/000/00/00/CC56-12CGKWA(Ver.9A).pdf
+4 digit 7 segment green LED
+0
+12
+12
+New_Library
+7Seg
+7-Segment Display, LTS67x0, http://optoelectronics.liteon.com/upload/download/DS30-2001-355/S6760jd.pdf
+7Segment LED LTS6760 LTS6780
+0
+10
+10
+New_Library
+CPLD_3064_D
+
+
+0
+30
+30
+New_Library
+PCB_M
+
+
+0
+63
+2
+New_Library
+PCB_M2
+
+
+0
+0
+0
+New_Library
+Resistor
+Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf
+Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm
+0
+2
+2
+New_Library
+Transistor
+TO-92L leads in-line (large body variant of TO-92), also known as TO-226, wide, drill 0.75mm (see https://www.diodes.com/assets/Package-Files/TO92L.pdf and http://www.ti.com/lit/an/snoa059/snoa059.pdf)
+TO-92L Molded Wide transistor
+0
+3
+3
 OptoDevice
 ADNS-9800
 Laser Gaming Sensor ADNS-9800

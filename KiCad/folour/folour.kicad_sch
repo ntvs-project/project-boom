@@ -2405,7 +2405,7 @@
 		(at 101.6 139.7)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "897cad42-db97-40cd-950c-cd28611ebbc2")
+		(uuid "ca08f9b2-e419-4e62-9552-1877facb10d7")
 	)
 	(junction
 		(at 127 139.7)
@@ -2424,12 +2424,8 @@
 		(uuid "10f2fd1c-b9de-4c4e-943c-8b5867c00ced")
 	)
 	(no_connect
-		(at 106.68 152.4)
-		(uuid "152dbb78-9490-431b-ac39-21d441d6ce02")
-	)
-	(no_connect
-		(at 114.3 152.4)
-		(uuid "2a9963b2-f89f-4882-b627-a9f5abc0abdb")
+		(at 101.6 152.4)
+		(uuid "150fd5d5-450b-4e81-8a12-d7f81dae8ed0")
 	)
 	(no_connect
 		(at 114.3 177.8)
@@ -2440,16 +2436,20 @@
 		(uuid "359514cb-988d-4a8d-9855-ca816ddf8838")
 	)
 	(no_connect
+		(at 104.14 152.4)
+		(uuid "70614c3b-874e-416e-86c5-ade5f169d3a8")
+	)
+	(no_connect
 		(at 154.94 63.5)
 		(uuid "77b903c8-5973-40b9-b9ef-99b094b9a8a6")
 	)
 	(no_connect
-		(at 109.22 152.4)
-		(uuid "7bc7357a-cfca-42b9-879e-b318980ff622")
+		(at 99.06 152.4)
+		(uuid "a3d51e6a-4127-43c1-9746-71608b08ee23")
 	)
 	(no_connect
-		(at 111.76 152.4)
-		(uuid "806863ba-e9cd-47bf-b749-0ddd53b20bbd")
+		(at 96.52 152.4)
+		(uuid "a451129e-e8df-4bc4-bfbe-026d6b25c6c7")
 	)
 	(wire
 		(pts
@@ -2493,6 +2493,16 @@
 	)
 	(wire
 		(pts
+			(xy 96.52 144.78) (xy 96.52 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "085adbcf-29b6-40f9-a24e-bc5fc2407e94")
+	)
+	(wire
+		(pts
 			(xy 88.9 63.5) (xy 88.9 81.28)
 		)
 		(stroke
@@ -2503,13 +2513,13 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 139.7) (xy 101.6 139.7)
+			(xy 109.22 144.78) (xy 127 144.78)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0ea44c2d-0f3a-441d-85a2-92d0bdf23e8d")
+		(uuid "0ab45126-1f13-44cb-ab51-70a08b1cbfdf")
 	)
 	(wire
 		(pts
@@ -2600,16 +2610,6 @@
 			(type default)
 		)
 		(uuid "2b1af918-566d-4d62-b55a-b62f8a746987")
-	)
-	(wire
-		(pts
-			(xy 104.14 147.32) (xy 104.14 152.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2c138261-5398-4978-86ff-c1c65910520a")
 	)
 	(wire
 		(pts
@@ -2743,6 +2743,16 @@
 	)
 	(wire
 		(pts
+			(xy 101.6 139.7) (xy 101.6 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "49cea40f-c826-46f5-972d-8f0c5e14c6ab")
+	)
+	(wire
+		(pts
 			(xy 86.36 83.82) (xy 88.9 83.82)
 		)
 		(stroke
@@ -2813,16 +2823,6 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 152.4) (xy 99.06 139.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "52a5de27-781c-4db0-98bb-01d3f96d16bb")
-	)
-	(wire
-		(pts
 			(xy 86.36 151.13) (xy 86.36 152.4)
 		)
 		(stroke
@@ -2880,6 +2880,16 @@
 			(type default)
 		)
 		(uuid "6422d1c6-f0bc-4c1c-b545-2766d81d5c1e")
+	)
+	(wire
+		(pts
+			(xy 114.3 152.4) (xy 114.3 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "684151e7-b8af-45df-a917-5da6b673f247")
 	)
 	(wire
 		(pts
@@ -2943,6 +2953,16 @@
 	)
 	(wire
 		(pts
+			(xy 114.3 149.86) (xy 96.52 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "78760066-f0de-4277-8227-b38d894bae89")
+	)
+	(wire
+		(pts
 			(xy 104.14 81.28) (xy 104.14 88.9)
 		)
 		(stroke
@@ -2970,6 +2990,16 @@
 			(type default)
 		)
 		(uuid "81c71bbd-4f76-42a7-aa9d-16fb47f4e672")
+	)
+	(wire
+		(pts
+			(xy 109.22 144.78) (xy 109.22 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "86b401b3-6214-4834-9569-bc8dd4027810")
 	)
 	(wire
 		(pts
@@ -3033,6 +3063,16 @@
 	)
 	(wire
 		(pts
+			(xy 111.76 142.24) (xy 101.6 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "91f44682-a242-4c1c-86dc-532262720c67")
+	)
+	(wire
+		(pts
 			(xy 88.9 81.28) (xy 104.14 81.28)
 		)
 		(stroke
@@ -3073,13 +3113,13 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 147.32) (xy 152.4 147.32)
+			(xy 106.68 147.32) (xy 106.68 152.4)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b4b4a791-3eba-4fe5-85e3-74538736b4c7")
+		(uuid "b1ff99d0-2ace-4d6d-b218-b3d06e882c35")
 	)
 	(wire
 		(pts
@@ -3090,6 +3130,16 @@
 			(type default)
 		)
 		(uuid "bd0a4250-da3f-44d2-be9b-e2eb72477246")
+	)
+	(wire
+		(pts
+			(xy 111.76 152.4) (xy 111.76 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0c988ae-99a3-4b71-9522-bcacce2e526e")
 	)
 	(wire
 		(pts
@@ -3133,6 +3183,16 @@
 	)
 	(wire
 		(pts
+			(xy 106.68 147.32) (xy 152.4 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d0a8dc06-29c0-418f-a949-1b929855d9f4")
+	)
+	(wire
+		(pts
 			(xy 93.98 40.64) (xy 93.98 43.18)
 		)
 		(stroke
@@ -3150,16 +3210,6 @@
 			(type default)
 		)
 		(uuid "d2b48fb4-2e17-4612-8462-c2d0e9ec582e")
-	)
-	(wire
-		(pts
-			(xy 101.6 144.78) (xy 127 144.78)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d7579f7d-d0be-4ca4-ab69-e94cfdebcf9e")
 	)
 	(wire
 		(pts
@@ -3220,26 +3270,6 @@
 			(type default)
 		)
 		(uuid "ec29145d-41e8-4bee-a035-353ceb337d8c")
-	)
-	(wire
-		(pts
-			(xy 101.6 144.78) (xy 101.6 152.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f187af0b-607a-4747-be5b-e4a578e12dfa")
-	)
-	(wire
-		(pts
-			(xy 96.52 144.78) (xy 96.52 152.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f5beafcb-b92e-4986-bb85-c3314d1bd4d9")
 	)
 	(wire
 		(pts
@@ -3352,12 +3382,12 @@
 		(uuid "9eda5976-43f8-4cbe-b6f0-da7bdb894907")
 	)
 	(label "input_latch"
-		(at 149.86 179.07 180)
+		(at 149.86 179.07 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "af5ba8c2-853a-4455-99b8-35f9fb011656")
 	)
@@ -3372,22 +3402,22 @@
 		(uuid "bd7563d6-12a0-42a4-9b54-35aa8fad77e6")
 	)
 	(label "output_latch"
-		(at 196.85 40.64 180)
+		(at 196.85 40.64 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "c8df6dab-0fde-4252-bbc8-16d51e00df13")
 	)
 	(label "input_clk"
-		(at 149.86 176.53 180)
+		(at 149.86 176.53 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "ce3f7403-8296-415a-9f01-0434e2b4271c")
 	)
@@ -3402,12 +3432,12 @@
 		(uuid "e44b09f2-cabf-448e-ae92-a6ce2e16af03")
 	)
 	(label "output_clk"
-		(at 196.85 38.1 180)
+		(at 196.85 38.1 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "e539c38b-5fc9-4e4e-9d48-484508a63f7d")
 	)
@@ -3547,18 +3577,17 @@
 		)
 	)
 	(symbol
-		(lib_id "power:VCC")
-		(at 196.85 76.2 0)
-		(mirror y)
+		(lib_id "power:GNDREF")
+		(at 196.85 76.2 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "096f955c-b124-43aa-bf23-a4601fa80c32")
+		(uuid "09812661-b4a2-489b-9d69-2c7abbfed2b6")
 		(property "Reference" "#PWR022"
-			(at 196.85 80.01 0)
+			(at 196.85 69.85 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3566,7 +3595,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "VCC"
+		(property "Value" "GNDREF"
 			(at 196.85 71.12 0)
 			(effects
 				(font
@@ -3592,7 +3621,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"VCC\""
+		(property "Description" "Power symbol creates a global label with name \"GNDREF\" , reference supply ground"
 			(at 196.85 76.2 0)
 			(effects
 				(font
@@ -3602,7 +3631,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "68456434-893e-4ca0-b37e-5a6d0b5ecf0f")
+			(uuid "1f99834e-31c9-4849-9c39-4a91615703ee")
 		)
 		(instances
 			(project "folour"
@@ -4098,8 +4127,8 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
-		(at 201.93 40.64 0)
-		(mirror x)
+		(at 191.77 40.64 0)
+		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4108,7 +4137,7 @@
 		(fields_autoplaced yes)
 		(uuid "199b62ea-0e4d-4fbb-a36a-c6e55a5990c2")
 		(property "Reference" "J3"
-			(at 201.93 31.75 0)
+			(at 191.77 31.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4116,7 +4145,7 @@
 			)
 		)
 		(property "Value" "Conn_01x03"
-			(at 201.93 34.29 0)
+			(at 191.77 34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4124,7 +4153,7 @@
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Horizontal"
-			(at 201.93 40.64 0)
+			(at 191.77 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4133,7 +4162,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 201.93 40.64 0)
+			(at 191.77 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4142,7 +4171,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 201.93 40.64 0)
+			(at 191.77 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6631,8 +6660,8 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
-		(at 154.94 179.07 0)
-		(mirror x)
+		(at 144.78 179.07 0)
+		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6641,7 +6670,7 @@
 		(fields_autoplaced yes)
 		(uuid "bdc63292-4acf-40c9-bb22-56e5d3800189")
 		(property "Reference" "J5"
-			(at 154.94 170.18 0)
+			(at 144.78 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6649,7 +6678,7 @@
 			)
 		)
 		(property "Value" "Conn_01x03"
-			(at 154.94 172.72 0)
+			(at 144.78 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6657,7 +6686,7 @@
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Horizontal"
-			(at 154.94 179.07 0)
+			(at 144.78 179.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6666,7 +6695,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 154.94 179.07 0)
+			(at 144.78 179.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6675,7 +6704,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 154.94 179.07 0)
+			(at 144.78 179.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6831,6 +6860,72 @@
 			(project "folour"
 				(path "/41b6daa7-ab69-4393-b244-af7a718c0705"
 					(reference "R12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 196.85 78.74 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c8538b75-90d8-458a-bce6-dc51392550cb")
+		(property "Reference" "#PWR023"
+			(at 196.85 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VCC"
+			(at 196.85 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 196.85 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 196.85 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VCC\""
+			(at 196.85 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "72a7d9db-4af2-435e-bc70-08fb172a06e4")
+		)
+		(instances
+			(project "folour"
+				(path "/41b6daa7-ab69-4393-b244-af7a718c0705"
+					(reference "#PWR023")
 					(unit 1)
 				)
 			)
@@ -7606,73 +7701,6 @@
 			(project "folour"
 				(path "/41b6daa7-ab69-4393-b244-af7a718c0705"
 					(reference "J4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GNDREF")
-		(at 196.85 78.74 0)
-		(mirror y)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "e55a681c-32a5-4ff2-bda8-2073bf260fd6")
-		(property "Reference" "#PWR023"
-			(at 196.85 85.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GNDREF"
-			(at 196.85 83.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 196.85 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 196.85 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDREF\" , reference supply ground"
-			(at 196.85 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "3949960b-69fe-4db1-a9aa-9c9bf8358070")
-		)
-		(instances
-			(project "folour"
-				(path "/41b6daa7-ab69-4393-b244-af7a718c0705"
-					(reference "#PWR023")
 					(unit 1)
 				)
 			)
