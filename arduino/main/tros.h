@@ -63,7 +63,7 @@ class Tros {
       for (int i=0; i<4; i++) answer[i] = trosAnswer[trosIdx][i];
       setSegment(trosIdx);
 
-      Serial.print("tros | answer: ");
+      Serial.print(F("tros | answer: "));
       for (int i=0; i<4; i++) Serial.write(65 + answer[i]);
       Serial.println();
     }
@@ -76,7 +76,7 @@ class Tros {
     }
 
     void fini() {
-      Serial.println("tros | fini");
+      Serial.println(F("tros | fini"));
       iteration++;
 
       // output.write(OUTOFF, 0, 2, true);
@@ -90,19 +90,25 @@ class Tros {
     }
 
     void loop() {
+      switch (check()) {
+        case  1: fini(); break;
+        case  0: miss(); break;
+        case -1: break;
+      }
+
       for (int i=0; i<4; i++) ins[i]  = input.readRaw(INOFF, 1, i);
       for (int i=0; i<4; i++) user[i] = 3 - input.readRaw(INOFF, 0, 2*i) * 2 - input.readRaw(INOFF, 0, 2*i+1);
       allInserted = (ins[0] == 0 && ins[1] == 0 && ins[2] == 0 && ins[3] == 0);
 
       if (input.readReleased(INOFF, 1, 4)) {
         Serial.println();
-        Serial.println("tros | pressed");
+        Serial.println(F("tros | pressed"));
 
-        Serial.print("tros | ins:  ");
+        Serial.print(F("tros | ins:  "));
         for (int i=0; i<4; i++) Serial.print(ins[i] ? "?" : "+");
         Serial.println();
 
-        Serial.print("tros | user: ");
+        Serial.print(F("tros | user: "));
         for (int i=0; i<4; i++) Serial.write(65 + user[i]);
         Serial.println();
 

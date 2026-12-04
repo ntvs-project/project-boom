@@ -11,6 +11,8 @@ class MB {
     bool blink = true;
     unsigned long blinkPrev;
 
+    String debugString;
+
   public:
     MB(uint8_t outputOffset, uint8_t inputOffset) {
       OUTOFF = outputOffset;
@@ -34,7 +36,7 @@ class MB {
     }
 
     void miss() {
-      Serial.println("MB | BOOM");
+      Serial.println(F("MB | BOOM"));
       buzzer.beep(3000, 0, NOTE_C8);
       while (true) {
         buzzer.loop();
@@ -53,12 +55,12 @@ class MB {
       Y  = (YB >> 1);
       B  = (YB % 2);
 
-      Serial.println("\n-----------------");
-      Serial.println("  Project BOOM");
-      Serial.print  ("     YB: ");
+      Serial.println(F("\n-----------------"));
+      Serial.println(F("  Project BOOM"));
+      Serial.print  (F("     YB: "));
       Serial.print(Y);
       Serial.print(B);
-      Serial.println("\n-----------------");
+      Serial.println(F("\n-----------------"));
 
       digitalWrite(YELLOW, Y);
       digitalWrite(BLUE  , B);
@@ -93,17 +95,12 @@ class MB {
     }
 
     void loop() {
-      if (Serial.available()) {
-        Serial.readStringUntil('\n');
-        mis++;
-      }
-
       if ( millis() - blinkPrev >= (500 - 100 * mis) ) {
         updateTimer(); 
       }
 
       if (mis != prevMis) {
-        Serial.print("MB | mis: ");
+        Serial.print(F("MB | mis: "));
         Serial.println(mis);
 
         output.write(OUTOFF, 0, 2, mis >= 1);

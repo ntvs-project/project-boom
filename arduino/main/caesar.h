@@ -39,7 +39,7 @@ class Caesar {
     int melodyIdx = 0;
 
     short leftShift(int original, int shiftAmount) {
-      return (original > shiftAmount) ? (original - shiftAmount) : (original - shiftAmount + 26);
+      return (original >= shiftAmount) ? (original - shiftAmount) : (original - shiftAmount + 26);
     }
 
     short rightShift(int original, int shiftAmount) {
@@ -55,30 +55,30 @@ class Caesar {
     }
 
     void init() {
-      Serial.println("caesar | init");
+      Serial.println(F("caesar | init"));
 
       original = random(0, 26);
       origLength = morseLength[original];
-      Serial.print("caesar | orig: ");
+      Serial.print(F("caesar | orig: "));
       Serial.write('A' + original);
-      Serial.print(" ");
+      Serial.print(F(" "));
       Serial.println(morseCode[original]);
 
       shiftAmount = random(1, 8);
 
-      // Serial.print("caesar | ");
-      // if (YB == 0) Serial.print("left ");
-      // if (YB == 3) Serial.print("right ");
-      // Serial.print("shift: ");
+      // Serial.print(F("caesar | "));
+      // if (YB == 0) Serial.print(F("left "));
+      // if (YB == 3) Serial.print(F("right "));
+      // Serial.print(F("shift: "));
       // Serial.println(shiftAmount);
 
       if (YB == 0) answer = leftShift (original, shiftAmount);
       if (YB == 3) answer = rightShift(original, shiftAmount);
 
       ansLength = morseLength[answer];
-      Serial.print("caesar | ans : ");
+      Serial.print(F("caesar | ans : "));
       Serial.write('A' + answer);
-      Serial.print(" ");
+      Serial.print(F(" "));
       Serial.println(morseCode[answer]);
 
       for (int i = 0; i < ansLength; i++) {
@@ -93,7 +93,7 @@ class Caesar {
       strcpy(ledBackup, led);
 
       output.write(OUTOFF, 1, 0, 0);
-      output.writeRange(OUTOFF, 0, 0, 0, 7, led);
+      output.writeRange(OUTOFF, 0, 0, 0, 7, "00000000");
 
       for (int i=0; i<origLength; i++) {
         int j = i * 2;
@@ -120,7 +120,7 @@ class Caesar {
     int8_t check() {
       if (idx == morseLength[answer]) {
         idx = 0;
-        // Serial.print("user: ");
+        // Serial.print(F("user: "));
         // Serial.println(user);
         return (strcmp(user, morseCode[answer]) == 0);
       } else {
@@ -129,7 +129,7 @@ class Caesar {
     }
 
     void fini() {
-      Serial.println("caesar | fini");
+      Serial.println(F("caesar | fini"));
 
       output.write(OUTOFF, 1, 0, 1);
       output.writeRange(OUTOFF, 0, 0, 0, 7, "00000000");
@@ -148,7 +148,17 @@ class Caesar {
       output.writeRange(OUTOFF, 0, 0, 0, 7, led);
     }
 
+    void enable() {
+      output.writeRange(OUTOFF, 0, 0, 0, 7, led);
+    }
+
     void loop() {
+      switch (check()) {
+        case  1: fini(); break;
+        case  0: miss(); break;
+        case -1: break;
+      }
+  
       if (buzzer.getState() == BUZZER_IDLE) {
         buzzer.beep(duration[melodyIdx], (melodyIdx == 0) ? 2 * dah : 0, melody[melodyIdx]);
         melodyIdx = (melodyIdx + 1) % 20;
@@ -158,12 +168,12 @@ class Caesar {
       bool hold    = input.readHold(INOFF, 0, 2);
 
       if (pressed) {
-        Serial.println("caesar | pressed");
+        if (DEBUG) Serial.println(F("caesar | pressed"));
         user[idx] = '0';
         // bitWrite(user, 3 - idx, 0);
       }
-      if (hold) {
-        Serial.println("caesar | hold");
+      else if (hold) {
+        if (DEBUG) Serial.println(F("caesar | hold"));
         user[idx] = '1';
         // bitWrite(user, 3 - idx, 1);
       }

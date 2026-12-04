@@ -57,7 +57,7 @@ class Folour {
     uint8_t fixed = 0b0000;
     int colourIdx = 0;
 
-    unsigned long duration = 250;
+    unsigned long duration = 350;
     unsigned long now;
     unsigned long prev;
     unsigned long blinkPrev;
@@ -77,7 +77,7 @@ class Folour {
     }
 
     void init() {
-      Serial.println("folour | init");
+      Serial.println(F("folour | init"));
 
       prev = millis();
       blinkPrev = millis();
@@ -93,12 +93,12 @@ class Folour {
         patternLen[i]++;
       }
 
-      Serial.print("folour | ans: ");
+      Serial.print(F("folour | ans: "));
       for (int i=0; i<4; i++) {
         switch (answer[i]) {
-          case 4: Serial.print("R "); break;
-          case 2: Serial.print("G "); break;
-          case 1: Serial.print("B "); break;
+          case 4: Serial.print(F("R ")); break;
+          case 2: Serial.print(F("G ")); break;
+          case 1: Serial.print(F("B ")); break;
         }
       }
       Serial.println();
@@ -117,7 +117,7 @@ class Folour {
     }
 
     void fini() {
-      Serial.println("folour | fini");
+      Serial.println(F("folour | fini"));
 
       output.write(OUTOFF, 1, 4, 1);
       finished = true;
@@ -129,6 +129,12 @@ class Folour {
     }
 
     void loop() {
+      switch (check()) {
+        case  1: fini(); break;
+        case  0: miss(); break;
+        case -1: break;
+      }
+
       now = millis();
       
       if (now - prev >= duration) {
@@ -153,11 +159,13 @@ class Folour {
         prev += duration;
       }
 
-      for (int btnIdx=0; btnIdx < 4; btnIdx++) {
-        if (input.readReleased(INOFF, -1, btnIdx)) {
-          bitWrite(fixed, 3 - btnIdx, !bitRead(fixed, 3 - btnIdx));
-          Serial.print("folour | pressed: ");
-          Serial.println(3 - btnIdx);
+      for (int btnIdx=3; btnIdx >= 0; btnIdx--) {
+        if (input.readReleased(INOFF, 0, btnIdx)) {
+          bitWrite(fixed, btnIdx, !bitRead(fixed, btnIdx));
+          if (DEBUG) {
+            Serial.print(F("folour | pressed: "));
+            Serial.println(btnIdx);
+          }
         }
       }
     }

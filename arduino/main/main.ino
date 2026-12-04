@@ -1,13 +1,19 @@
 // SINGLE, FULL
-#define SINGLE
-// DEBUG, NODEBUG
-#define NODEBUG
+#define FULL
+// DEBUG
+#define DEBUG false
+// true, false
+#define FORCE_ENABLE_BYCR false
 
 #include <ezBuzzer.h>
 #include <TM1637Display.h>
 
-#include "output.h"
-#include "input.h" // CHANGE
+#define OUTPUT_AMOUNT 8 // CHANGE
+#define INPUT_AMOUNT  4 // CHANGE
+#define BOARD_AMOUNT  3 // CHANGE
+
+#include "output_fast.h"
+#include "input.h"
 
 #define CLK 3
 #define DIO 4
@@ -15,13 +21,10 @@
 #define YELLOW 7
 #define BLUE   6
 
-#define OUTPUT_AMOUNT 1 // CHANGE
-#define INPUT_AMOUNT  2 // CHANGE
-#define BOARD_AMOUNT  1 // CHANGE
-
 uint8_t YB, Y, B, mis;
 uint8_t moduleFinished = 0;
 bool    bycrEnabled = false;
+uint8_t seed;
 
 Output output(8, 9, 10, OUTPUT_AMOUNT);
 Input input(11, 12, 13, INPUT_AMOUNT);
@@ -40,21 +43,32 @@ ezBuzzer buzzer(BUZZER, BUZZER_TYPE_PASSIVE);
 
 #ifdef FULL
 MB mb(0, 0);
-Folour folour(1, 0); // 1, 0 (bar)
+Folour folour(1, 0);
 Grey   grey  (3, 1);
 Caesar caesar(3, 1);
+Trislator trislator(5, 2);
 #endif
 
 #ifdef SINGLE // CHANGE
 MB mb(0, 0);
-Tros tros(0, 0);
+Trislator trislator(0, 0);
 #endif
+
+// #ifdef FULL
+// #include "debug.h"
+// Debug debug(0, 0);
+// #endif
 
 void setup() {
   Serial.begin(9600);
   Serial.println();
 
-  randomSeed(analogRead(A0) + micros());
+  for (int i = 0; i < 10; i++) {
+    seed = seed * 31 + analogRead(A0);
+    delay(5);
+  }
+  seed += micros();
+  randomSeed(seed);
 
   pinMode(YELLOW, OUTPUT);
   pinMode(BLUE  , OUTPUT);
@@ -62,85 +76,51 @@ void setup() {
   #ifdef FULL
   mb.init();
   folour.init();
-  if (Y != B) {
-    grey.init();
-  } else {
-    caesar.init();
-  }
-  // trislator.init();
+  if (Y != B) { grey.init(); }
+  else { caesar.init(); }
+  trislator.init();
   #endif
 
   #ifdef SINGLE // CHANGE
   mb.init();
-  tros.init();
+  trislator.init();
   #endif
 }
 
 void loop() {
-  #ifdef DEBUG
-  mis = 0;
-  mb.resetTimer();
-  #endif
+  if (DEBUG) {
+    mis = 0;
+    mb.resetTimer();
+  }
 
   output.simpleUpdate();
   input.update();
 
   #ifdef FULL
-  switch (folour.check()) {
-    case  1: folour.fini(); break;
-    case  0: folour.miss(); break;
-    case -1: break;
-  }
-  if (Y != B) {
-    switch (grey.check()) {
-      case  1: grey.fini(); break;
-      case  0: grey.miss(); break;
-      case -1: break;
-    }
-  } else {
-    switch (caesar.check()) {
-      case  1: caesar.fini(); break;
-      case  0: caesar.miss(); break;
-      case -1: break;
-    }
-  }
-  // switch (trislator.check()) {
-  //   case  1: trislator.fini(); break;
-  //   case  0: trislator.miss(); break;
-  //   case -1: break;
-  // }
-  #endif
-
-  #ifdef SINGLE // CHANGE
-  switch (tros.check()) {
-    case  1: tros.fini(); break;
-    case  0: tros.miss(); break;
-    case -1: break;
-  }
-  #endif
-
-  #ifdef FULL
   mb.loop();
+  // debug.loop();
   if (!folour.finished) folour.loop();
 
-  if (moduleFinished == BOARD_AMOUNT - 1) {
+  if (FORCE_ENABLE_BYCR || moduleFinished == BOARD_AMOUNT - 1) {
     if (!bycrEnabled) {
       bycrEnabled = true;
-      Serial.println("bycr Enabled");
+      if (Y != B) {
+        grey.enable();
+      } else {
+        caesar.enable();
+      }
+      Serial.println(F("MB | bycr enabled"));
     }
     buzzer.loop();
 
-    if (Y != B) {
-      grey.loop();
-    } else {
-      caesar.loop();
-    }
+    if (Y != B) { grey.loop(); }
+    else { caesar.loop(); }
   }
-  // if (!trislator.finished) trislator.loop();
+  if (!trislator.finished) trislator.loop();
   #endif
 
   #ifdef SINGLE // CHANGE
   mb.loop();
-  if (!tros.finished) tros.loop();
+  if (!trislator.finished) trislator.loop();
   #endif
 }

@@ -39,21 +39,23 @@ class Grey {
     }
 
     void init() {
-      Serial.println("grey | init");
+      Serial.println(F("grey | init"));
 
       prev = millis();
 
       original = random(1, 15);
-      Serial.print("grey | orig: ");
-      Serial.println(original, BIN);
+      Serial.print(F("grey | orig: "));
+      for (int i=3; i>=0; i--) Serial.print(bitRead(original, i));
+      Serial.println();
 
       if (YB == 2) answer = binaryToGrey(original);
       if (YB == 1) answer = greyToBinary(original);
-      Serial.print("grey | ans : ");
-      Serial.println(answer, BIN);
+      Serial.print(F("grey | ans : "));
+      for (int i=3; i>=0; i--) Serial.print(bitRead(answer, i));
+      Serial.println();
 
       output.write(OUTOFF, 1, 0, 0);
-      output.writeRange(OUTOFF, 0, 0, 0, 7, led);
+      output.writeRange(OUTOFF, 0, 0, 0, 7, "00000000");
 
       for (int i=3; i>=0; i--) {
         int j = (3 - i) * 2;
@@ -65,7 +67,7 @@ class Grey {
     int8_t check() {
       if (idx == 4) {
         idx = 0;
-        // Serial.print("user: ");
+        // Serial.print(F("user: "));
         // Serial.println(user, BIN);
         return (user == answer);
       } else {
@@ -74,7 +76,7 @@ class Grey {
     }
 
     void fini() {
-      Serial.println("grey | fini");
+      Serial.println(F("grey | fini"));
 
       output.write(OUTOFF, 1, 0, 1);
       output.writeRange(OUTOFF, 0, 0, 0, 7, "00000000");
@@ -94,7 +96,17 @@ class Grey {
       output.writeRange(OUTOFF, 0, 0, 0, 7, led);
     }
 
+    void enable() {
+      output.writeRange(OUTOFF, 0, 0, 0, 7, led);
+    }
+
     void loop() {
+      switch (check()) {
+        case  1: fini(); break;
+        case  0: miss(); break;
+        case -1: break;
+      }
+
       if (buzzer.getState() == BUZZER_IDLE) {
         buzzer.beep(duration[melodyIdx], (melodyIdx == 0) ? 2 * dah : 0, melody[melodyIdx]);
         melodyIdx = (melodyIdx + 1) % 8;
@@ -104,11 +116,11 @@ class Grey {
       bool hold    = input.readHold(INOFF, 0, 2);
 
       if (pressed) {
-        Serial.println("grey | pressed");
+        if (DEBUG) Serial.println(F("grey | pressed"));
         bitWrite(user, 3 - idx, 0);
       }
-      if (hold) {
-        Serial.println("grey | hold");
+      else if (hold) {
+        if (DEBUG) Serial.println(F("grey | hold"));
         bitWrite(user, 3 - idx, 1);
       }
       if (pressed || hold) {

@@ -23,7 +23,7 @@ class Input {
       }
 
       set += INOFF;
-      assert(set >= 0 && set < registerCount);
+      if (set < 0 || set >= registerCount) Serial.println(F("INPUT OOB"));
     }
 
   public:

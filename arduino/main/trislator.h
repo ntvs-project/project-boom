@@ -2,7 +2,7 @@
 enum trislatorSegmentEnum { D, D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, DA, DB, DC, DD, DE, DF, DG, DH, DI, DJ, DL, DN, DO, DP, DQ, DS, DT, DU, DY, DZ, DDEG, DEQ, D_ };
 enum trislatorButtonEnum  { BTN1, BTN2, BTN3, BTNA, BTN4, BTN5, BTN6, BTNB, BTN7, BTN8, BTN9, BTNC, BTNK, BTN0, BTNH, BTND };
 enum trislatorDigitStateEnum { DIGIT_ON, DIGIT_OFF };
-const char trislatorSegment[][8] = {
+const char trislatorSegment[][8] PROGMEM = {
   "0000000", // D
   "1111110", // D0
   "0110000", // D1
@@ -41,8 +41,8 @@ const char trislatorSegment[][8] = {
   "0001000", // D_
 };
 
-const int memTrislatorTrigPatternsLength = 30;
-const int memTrislatorTrigPatterns[][2][5] PROGMEM = {
+const uint8_t memTrislatorTrigPatternsLength = 30;
+const uint8_t memTrislatorTrigPatterns[][2][5] PROGMEM = {
   { { DS, DI, DN, D0, D3 }, { D0, D0, D5, D2 } },
   { { DS, DI, DN, D1, D1 }, { D0, D1, D9, D1 } },
   { { DS, DI, DN, D1, D8 }, { D0, D3, D0, D9 } },
@@ -77,8 +77,8 @@ const int memTrislatorTrigPatterns[][2][5] PROGMEM = {
   { { DS, DE, DC, D7, D7 }, { D4, D4, D4, D5 } },
 };
 
-const int memTrislatorVocabPatternsLength = 26;
-const int memTrislatorVocabPatterns[][2][6] PROGMEM = {
+const uint8_t memTrislatorVocabPatternsLength = 26;
+const uint8_t memTrislatorVocabPatterns[][2][6] PROGMEM = {
   { { D_, DS, DS, DI, DS, DT }, { DA } },
   { { DC, D_, DU, DS, DE, DD }, { DA } },
   { { DD, DO, DN, D_, DT, DE }, { DA } },
@@ -115,46 +115,44 @@ class Trislator {
     uint8_t INOFF;
     uint8_t OUTOFF;
 
-    const int DIGIT_BTN_LIST[10] = { BTN0, BTN1, BTN2, BTN3, BTN4, BTN5, BTN6, BTN7, BTN8, BTN9 };
-    const int DIGIT_LIST[10] = { D0, D1, D2, D3, D4, D5, D6, D7, D8, D9 };
-    const int CHAR_BTN_LIST[4] = { BTNA, BTNB, BTNC, BTND };
-    const int CHAR_LIST[4] = { DA, DB, DC, DD };
+    const uint8_t DIGIT_BTN_LIST[10] = { BTN0, BTN1, BTN2, BTN3, BTN4, BTN5, BTN6, BTN7, BTN8, BTN9 };
+    const uint8_t CHAR_BTN_LIST[4] = { BTNA, BTNB, BTNC, BTND };
 
-    const int MAX_ITERATION = 5;
-    int iteration = 0;
-    int phase = 1;
-    int patternTrig[5];
-    int patternVocab[6];
-    int answer[5] = { D0, D1, D4, D1, DA };
-    int user[5] = { D_, D_, D_, D_, D_ };
-    int inputIdx = 0;
-    int prevButtonState[16];
-    int buttonState[16];
-    int trigIdx[5], vocabIdx[5]; // MAX_ITERATION
+    const uint8_t MAX_ITERATION = 3;
+    uint8_t iteration = 0;
+    uint8_t phase = 1;
+    uint8_t patternTrig[5];
+    uint8_t patternVocab[6];
+    uint8_t answer[5] = { D0, D1, D4, D1, DA };
+    uint8_t user[5] = { D_, D_, D_, D_, D_ };
+    uint8_t inputIdx = 0;
+    uint8_t trigIdx[5], vocabIdx[5]; // MAX_ITERATION
+    uint16_t prevButtonState = 0, buttonState = 0;
 
     void updateInput() {
       for (int i=0; i < 4; i++) {
         output.write(OUTOFF, 2, 3 + i, false);
         output.simpleUpdate();
-        delayMicroseconds(100);
+        delayMicroseconds(20);
         input.update();
         
         for (int j=0; j < 4; j++) {
-          prevButtonState[4 * i + j] = buttonState[4 * i + j];
-          buttonState[4 * i + j] = input.readRaw(INOFF, 0, j);
+          uint8_t n = 4 * i + j;
+          bitWrite(prevButtonState, n, bitRead(buttonState, n));
+          bitWrite(buttonState,     n, input.readRaw(INOFF, 0, j));
           // Serial.print(input.readRaw(INOFF, 0, j));
         }
         
         output.write(OUTOFF, 2, 3 + i, true);
         output.simpleUpdate();
 
-        // Serial.print(" ");
+        // Serial.print(F(" "));
       }
       // Serial.println();
     }
 
     bool checkButton(int btn) {
-      return (!buttonState[btn] && prevButtonState[btn]);
+      return !bitRead(buttonState, btn) && bitRead(prevButtonState, btn);
     }
 
     void processInput() {
@@ -175,7 +173,7 @@ class Trislator {
           if (user[4] == answer[4]) {
             phase = 1;
             iteration++;
-            initPhase();
+            if (iteration < MAX_ITERATION) initPhase();
             return;
           } else {
             miss();
@@ -192,9 +190,9 @@ class Trislator {
       if (inputIdx >= (phase == 1 ? 4 : 5)) return;
 
       for (int i=0; i<4; i++) {
-        if (checkButton(CHAR_BTN_LIST[i])) {
+        if (checkButton(BTNA + 4*i)) {
           if (phase == 1) return miss();
-          user[inputIdx] = CHAR_LIST[i];
+          user[inputIdx] = DA + i;
           inputIdx++;
         }
       }
@@ -202,14 +200,17 @@ class Trislator {
       for (int i=0; i<10; i++) {
         if (checkButton(DIGIT_BTN_LIST[i])) {
           if (phase == 2) return miss();
-          user[inputIdx] = DIGIT_LIST[i];
+          user[inputIdx] = D0 + i;
           inputIdx++;
         }
       }
     }
 
     void setSegment(int digit, bool dp=false) {
-      output.writeRange(OUTOFF, 0, 0, 0, 6, trislatorSegment[digit]);
+      char buf[8];
+      memcpy_P(buf, trislatorSegment[digit], 8);
+
+      output.writeRange(OUTOFF, 0, 0, 0, 6, buf);
       output.write(OUTOFF, 0, 7, dp);
     }
 
@@ -233,25 +234,25 @@ class Trislator {
       setSegment(A2); setDigit(8, DIGIT_ON); output.simpleUpdate(); delayMicroseconds(200); setDigit(8, DIGIT_OFF);
       setSegment(A3); setDigit(9, DIGIT_ON); output.simpleUpdate(); delayMicroseconds(200); setDigit(9, DIGIT_OFF);
       setSegment(A4); setDigit(10, DIGIT_ON); output.simpleUpdate(); delayMicroseconds(200); setDigit(10, DIGIT_OFF);
+      output.simpleUpdate();
     }
 
     void initPhase() {
       for (int i=0; i < 5; i++) user[i] = D_;
       inputIdx = 0;
 
-      memcpy_P(patternTrig,  memTrislatorTrigPatterns[trigIdx[iteration]][0],   5 * sizeof(int));
-      memcpy_P(answer,       memTrislatorTrigPatterns[trigIdx[iteration]][1],   4 * sizeof(int));
-      memcpy_P(patternVocab, memTrislatorVocabPatterns[vocabIdx[iteration]][0], 6 * sizeof(int));
-      memcpy_P(answer + 4,   memTrislatorVocabPatterns[vocabIdx[iteration]][1], 1 * sizeof(int));
+      memcpy_P(patternTrig,  memTrislatorTrigPatterns[trigIdx[iteration]][0],   5);
+      memcpy_P(answer,       memTrislatorTrigPatterns[trigIdx[iteration]][1],   4);
+      memcpy_P(patternVocab, memTrislatorVocabPatterns[vocabIdx[iteration]][0], 6);
+      memcpy_P(answer + 4,   memTrislatorVocabPatterns[vocabIdx[iteration]][1], 1);
 
-      Serial.print("trislator | answer: ");
+      Serial.print(F("trislator | answer: "));
       for (int i=0; i < 4; i++) {
         Serial.print(answer[i] - 1);
-        // Serial.print(" ");
       }
-      Serial.print("[");
+      Serial.print(F(" ["));
       Serial.write(answer[4] - 1 + 55);
-      Serial.println("]");
+      Serial.println(F("]"));
     }
 
   public:
@@ -263,9 +264,9 @@ class Trislator {
     }
 
     void init() {
-      Serial.println("trislator | init");
+      Serial.println(F("trislator | init"));
 
-      output.writeRange(OUTOFF, -1, 8, -1, 19, "11111111111");
+      output.writeRange(OUTOFF, -1, 8, -1, 18, "11111111111");
       output.writeRange(OUTOFF, 2, 3, 2, 6, "1111");
       output.write(OUTOFF, 2, 3 + 0, false);
 
@@ -312,7 +313,7 @@ class Trislator {
     }
 
     void fini() {
-      Serial.println("trislator | fini");
+      Serial.println(F("trislator | fini"));
       iteration++;
 
       show(
@@ -329,6 +330,12 @@ class Trislator {
     }
 
     void loop() {
+      switch (check()) {
+        case  1: fini(); break;
+        case  0: miss(); break;
+        case -1: break;
+      }
+
       updateInput();
       processInput();
       if (phase == 1) {
