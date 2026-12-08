@@ -1611,7 +1611,7 @@
 		(descr "LED, diameter 5.0mm, 4 pins, WP154A4, https://www.kingbright.com/attachments/file/psearch/000/00/00/L-154A4SUREQBFZGEW(Ver.11A).pdf")
 		(tags "LED diameter 5.0mm 2 pins diameter 5.0mm 3 pins diameter 5.0mm 4 pins RGB RGBLED")
 		(property "Reference" "D3"
-			(at 3.2385 -3.96 360)
+			(at 3.2385 -3.96 0)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "6ade0f45-2e61-4774-bd12-c56ef7d1db55")
@@ -1623,7 +1623,7 @@
 			)
 		)
 		(property "Value" "LED_RKGB"
-			(at 3.2385 3.96 360)
+			(at 3.2385 3.96 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "3dfbea7d-1f83-499a-9d59-fb8bd0f035ef")
@@ -1815,7 +1815,7 @@
 			(uuid "60a7e3e1-5cdc-44ca-ac62-b58d50b0cb60")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 2.5285 -4.01 360)
+			(at 2.5285 -4.01 0)
 			(layer "F.Fab")
 			(uuid "7f286bd5-324f-4bfb-999e-904d46390a33")
 			(effects
@@ -2836,7 +2836,7 @@
 		(descr "Through hole angled pin header, 1x02, 2.54mm pitch, 6mm pin length, single row")
 		(tags "Through hole angled pin header THT 1x02 2.54mm single row")
 		(property "Reference" "J1"
-			(at 4.385 -2.27 360)
+			(at 4.385 -2.27 0)
 			(layer "F.SilkS")
 			(uuid "844ca66a-b929-4173-aada-bb46c5acc8b1")
 			(effects
@@ -2847,7 +2847,7 @@
 			)
 		)
 		(property "Value" "Conn_01x02"
-			(at 4.385 4.81 360)
+			(at 4.385 4.81 0)
 			(layer "F.Fab")
 			(uuid "09c57a54-596d-4d9d-916f-d2cd179a1210")
 			(effects
@@ -7401,7 +7401,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R14"
-			(at 5.08 -2.37 360)
+			(at 5.08 -2.37 0)
 			(layer "F.SilkS")
 			(uuid "6f3db600-82cb-4f17-a4db-5375cbfe2c79")
 			(effects
@@ -7412,7 +7412,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 5.08 2.37 360)
+			(at 5.08 2.37 0)
 			(layer "F.Fab")
 			(uuid "4a30cbe3-2a42-4b7e-8553-4723b3acf7a7")
 			(effects
@@ -7627,7 +7627,7 @@
 			(uuid "a853b85f-f905-4701-bcde-e5427b154a7c")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 5.08 0 360)
+			(at 5.08 0 0)
 			(layer "F.Fab")
 			(uuid "792cdf32-0167-4b6a-a17f-3127bdad5bad")
 			(effects
@@ -11651,7 +11651,7 @@
 		(descr "Through hole angled pin header, 1x03, 2.54mm pitch, 6mm pin length, single row")
 		(tags "Through hole angled pin header THT 1x03 2.54mm single row")
 		(property "Reference" "J4"
-			(at 4.385 -2.27 360)
+			(at 4.385 -2.27 0)
 			(layer "F.SilkS")
 			(uuid "7e17b769-24f8-4619-9e17-08b2251868bd")
 			(effects
@@ -11662,7 +11662,7 @@
 			)
 		)
 		(property "Value" "Conn_01x03"
-			(at 4.385 7.35 360)
+			(at 4.385 7.35 0)
 			(layer "F.Fab")
 			(uuid "361f131b-04fa-4a4d-a95e-5fdfcdb449bd")
 			(effects
@@ -12614,7 +12614,7 @@
 		(descr "Through hole angled pin header, 1x03, 2.54mm pitch, 6mm pin length, single row")
 		(tags "Through hole angled pin header THT 1x03 2.54mm single row")
 		(property "Reference" "J2"
-			(at 4.385 -2.27 360)
+			(at 4.385 -2.27 0)
 			(layer "F.SilkS")
 			(uuid "40faa6d7-06bf-45ee-94ba-592cc324fd80")
 			(effects
@@ -12625,7 +12625,7 @@
 			)
 		)
 		(property "Value" "Conn_01x03"
-			(at 4.385 7.35 360)
+			(at 4.385 7.35 0)
 			(layer "F.Fab")
 			(uuid "b7e6cbab-350d-47d3-9ad9-e858e04cd418")
 			(effects
@@ -13302,7 +13302,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R12"
-			(at 5.08 -2.37 360)
+			(at 5.08 -2.37 0)
 			(layer "F.SilkS")
 			(uuid "ed50c4a8-f9dc-41fd-bf75-1dd4590964e9")
 			(effects
@@ -13313,7 +13313,7 @@
 			)
 		)
 		(property "Value" "100"
-			(at 5.08 2.37 360)
+			(at 5.08 2.37 0)
 			(layer "F.Fab")
 			(uuid "925f9ff1-a5ed-413f-ab37-24caf9b1e132")
 			(effects
@@ -13528,7 +13528,7 @@
 			(uuid "c3248978-fdff-488d-b525-dab88cf4ea50")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 5.08 0 360)
+			(at 5.08 0 0)
 			(layer "F.Fab")
 			(uuid "77f6e05a-dfab-49ac-8f5e-f37ac6a1e17a")
 			(effects
@@ -15259,14 +15259,6 @@
 		(uuid "78e3ce6b-300c-49b1-bf10-6aeea67b498f")
 	)
 	(via
-		(at 117.856 73.152)
-		(size 0.6)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net 15)
-		(uuid "7dee1b9e-fc96-4683-b48b-1694ea475d8c")
-	)
-	(via
 		(at 173.736 96.012)
 		(size 0.6)
 		(drill 0.3)
@@ -15289,14 +15281,6 @@
 		(layers "F.Cu" "B.Cu")
 		(net 15)
 		(uuid "e2513c4a-72fa-4bec-96e6-1afb7ee6b04d")
-	)
-	(segment
-		(start 117.856 70.612)
-		(end 117.856 73.152)
-		(width 1.016)
-		(layer "B.Cu")
-		(net 15)
-		(uuid "0233f3c2-c8c8-4056-a95f-fd1d3a0bba64")
 	)
 	(segment
 		(start 100.076 118.872)
