@@ -9,7 +9,7 @@ class Input {
 
     uint8_t *binReleased;   // latched until consumed by readReleased()
     uint8_t *binHold;       // unused for now, kept for future per-bit hold caching if needed
-    uint8_t *curr;
+    uint8_t *curr;          // 0=VCC 1=GND
     uint8_t *prev;
     uint8_t *holdFired;     // bitmask: has hold already fired for this press?
     unsigned long **debounceStart;

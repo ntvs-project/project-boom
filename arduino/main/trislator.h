@@ -313,6 +313,7 @@ class Trislator {
     }
 
     void fini() {
+      if (finished) return;
       Serial.println(F("trislator | fini"));
       iteration++;
 

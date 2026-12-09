@@ -1,19 +1,19 @@
 // SINGLE, FULL
 #define FULL
 // DEBUG
-#define DEBUG false
+#define DEBUG true
 // true, false
 #define FORCE_ENABLE_BYCR false
 
 #include <ezBuzzer.h>
 #include <TM1637Display.h>
 
-#define OUTPUT_AMOUNT 8 // CHANGE
-#define INPUT_AMOUNT  4 // CHANGE
-#define BOARD_AMOUNT  3 // CHANGE
+#define OUTPUT_AMOUNT 10
+#define INPUT_AMOUNT  10
+#define BOARD_AMOUNT  3
 
-#include "output_fast.h"
-#include "input.h"
+#include "output_new.h"
+#include "input_new.h"
 
 #define CLK 3
 #define DIO 4
@@ -24,7 +24,7 @@
 uint8_t YB, Y, B, mis;
 uint8_t moduleFinished = 0;
 bool    bycrEnabled = false;
-uint8_t seed;
+unsigned long seed;
 
 Output output(8, 9, 10, OUTPUT_AMOUNT);
 Input input(11, 12, 13, INPUT_AMOUNT);
@@ -47,11 +47,12 @@ Folour folour(1, 0);
 Grey   grey  (3, 1);
 Caesar caesar(3, 1);
 Trislator trislator(5, 2);
+// Tros tros(8, 3);
 #endif
 
 #ifdef SINGLE // CHANGE
-MB mb(0, 0);
-Trislator trislator(0, 0);
+MB mb(9, 9);
+Tros tros(0, 0);
 #endif
 
 // #ifdef FULL
@@ -63,11 +64,11 @@ void setup() {
   Serial.begin(9600);
   Serial.println();
 
-  for (int i = 0; i < 10; i++) {
-    seed = seed * 31 + analogRead(A0);
-    delay(5);
+  for (int i = 0; i < 32; i++) {
+    seed = (seed << 1) | (analogRead(A0) & 1);
+    delay(2);
   }
-  seed += micros();
+  seed ^= micros();
   randomSeed(seed);
 
   pinMode(YELLOW, OUTPUT);
@@ -79,11 +80,12 @@ void setup() {
   if (Y != B) { grey.init(); }
   else { caesar.init(); }
   trislator.init();
+  // tros.init();
   #endif
 
   #ifdef SINGLE // CHANGE
   mb.init();
-  trislator.init();
+  tros.init();
   #endif
 }
 
@@ -117,10 +119,11 @@ void loop() {
     else { caesar.loop(); }
   }
   if (!trislator.finished) trislator.loop();
+  // if (!tros.finished) tros.loop();
   #endif
 
   #ifdef SINGLE // CHANGE
   mb.loop();
-  if (!trislator.finished) trislator.loop();
+  if (!tros.finished) tros.loop();
   #endif
 }

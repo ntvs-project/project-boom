@@ -11,8 +11,6 @@ class MB {
     bool blink = true;
     unsigned long blinkPrev;
 
-    String debugString;
-
   public:
     MB(uint8_t outputOffset, uint8_t inputOffset) {
       OUTOFF = outputOffset;
@@ -79,8 +77,8 @@ class MB {
           } else {
             minute = 0;
             second = 0;
+            timer.showNumberDecEx(0, 64, true);
             miss();
-            while (true) output.simpleUpdate();
           }
         }
         // if (second != 0) {
@@ -91,13 +89,16 @@ class MB {
       }
 
       timer.showNumberDecEx(minute * 100 + second, blink ? 64 : 0, true);
-      blinkPrev = millis();
+      // blinkPrev = millis();
     }
 
     void loop() {
-      if ( millis() - blinkPrev >= (500 - 100 * mis) ) {
-        updateTimer(); 
+      const unsigned long interval = 500 - 100 * mis;
+      if (millis() - blinkPrev >= interval) {
+        blinkPrev += interval;
+        updateTimer();
       }
+
 
       if (mis != prevMis) {
         Serial.print(F("MB | mis: "));

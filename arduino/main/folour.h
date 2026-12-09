@@ -1,32 +1,32 @@
 
-#define _R 4
-#define _G 2
-#define _B 1
+#define FOLOUR_R 4
+#define FOLOUR_G 2
+#define FOLOUR_B 1
 
 const uint8_t memFolourPatterns[][4][6] PROGMEM = {
   {
-    {_G, _R, _B, _B},
-    {_R, _B, _R, _B, _G},
-    {_R, _R, _B, _G, _G},
-    {_B, _B, _R, _G},
+    {FOLOUR_G, FOLOUR_R, FOLOUR_B, FOLOUR_B},
+    {FOLOUR_R, FOLOUR_B, FOLOUR_R, FOLOUR_B, FOLOUR_G},
+    {FOLOUR_R, FOLOUR_R, FOLOUR_B, FOLOUR_G, FOLOUR_G},
+    {FOLOUR_B, FOLOUR_B, FOLOUR_R, FOLOUR_G},
   },
   {
-    {_G, _R, _G, _B},
-    {_R, _B, _G},
-    {_G, _R, _B, _R, _G},
-    {_G, _B, _R},
+    {FOLOUR_G, FOLOUR_R, FOLOUR_G, FOLOUR_B},
+    {FOLOUR_R, FOLOUR_B, FOLOUR_G},
+    {FOLOUR_G, FOLOUR_R, FOLOUR_B, FOLOUR_R, FOLOUR_G},
+    {FOLOUR_G, FOLOUR_B, FOLOUR_R},
   },
   {
-    {_R, _G, _B, _G, _R},
-    {_B, _G, _R, _G, _G},
-    {_B, _R, _G, _B},
-    {_G, _R, _R, _B},
+    {FOLOUR_R, FOLOUR_G, FOLOUR_B, FOLOUR_G, FOLOUR_R},
+    {FOLOUR_B, FOLOUR_G, FOLOUR_R, FOLOUR_G, FOLOUR_G},
+    {FOLOUR_B, FOLOUR_R, FOLOUR_G, FOLOUR_B},
+    {FOLOUR_G, FOLOUR_R, FOLOUR_R, FOLOUR_B},
   },
   {
-    {_R, _G, _B, _B},
-    {_R, _G, _B, _G, _B},
-    {_B, _R, _G, _R},
-    {_G, _G, _R, _G, _R},
+    {FOLOUR_R, FOLOUR_G, FOLOUR_B, FOLOUR_B},
+    {FOLOUR_R, FOLOUR_G, FOLOUR_B, FOLOUR_G, FOLOUR_B},
+    {FOLOUR_B, FOLOUR_R, FOLOUR_G, FOLOUR_R},
+    {FOLOUR_G, FOLOUR_G, FOLOUR_R, FOLOUR_G, FOLOUR_R},
   }
 };
 
@@ -38,10 +38,10 @@ const uint8_t memFolourLength[][4] PROGMEM = {
 };
 
 const uint8_t memFolourAnswers[][4] PROGMEM = {
-  {_R, _R, _B, _G},
-  {_G, _R, _B, _G},
-  {_R, _B, _R, _B},
-  {_B, _G, _G, _R}
+  {FOLOUR_R, FOLOUR_R, FOLOUR_B, FOLOUR_G},
+  {FOLOUR_G, FOLOUR_R, FOLOUR_B, FOLOUR_G},
+  {FOLOUR_R, FOLOUR_B, FOLOUR_R, FOLOUR_B},
+  {FOLOUR_B, FOLOUR_G, FOLOUR_G, FOLOUR_R}
 };
 
 class Folour {
@@ -117,6 +117,7 @@ class Folour {
     }
 
     void fini() {
+      if (finished) return;
       Serial.println(F("folour | fini"));
 
       output.write(OUTOFF, 1, 4, 1);

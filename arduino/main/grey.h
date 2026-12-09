@@ -6,11 +6,10 @@ class Grey {
 
     short original;
     short answer;
-    short user;
+    short user = 0;
 
     uint8_t idx = 0;
     char led[9] = "11111111";
-    unsigned long prev;
     short freq = 700;
     short dit = 100;
     short dah = 3 * dit;
@@ -40,8 +39,6 @@ class Grey {
 
     void init() {
       Serial.println(F("grey | init"));
-
-      prev = millis();
 
       original = random(1, 15);
       Serial.print(F("grey | orig: "));
@@ -76,6 +73,7 @@ class Grey {
     }
 
     void fini() {
+      if (finished) return;
       Serial.println(F("grey | fini"));
 
       output.write(OUTOFF, 1, 0, 1);
@@ -97,6 +95,9 @@ class Grey {
     }
 
     void enable() {
+      idx = 0;
+      strcpy(led, "11111111");
+      input.clear(INOFF, 0, 2);
       output.writeRange(OUTOFF, 0, 0, 0, 7, led);
     }
 

@@ -129,6 +129,7 @@ class Caesar {
     }
 
     void fini() {
+      if (finished) return;
       Serial.println(F("caesar | fini"));
 
       output.write(OUTOFF, 1, 0, 1);
@@ -149,6 +150,9 @@ class Caesar {
     }
 
     void enable() {
+      idx = 0;
+      strcpy(led, ledBackup);
+      input.clear(INOFF, 0, 2);
       output.writeRange(OUTOFF, 0, 0, 0, 7, led);
     }
 
