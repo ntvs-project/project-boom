@@ -1392,6 +1392,142 @@
 				)
 			)
 		)
+		(symbol "Device:C"
+			(pin_numbers hide)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C"
+				(at 0.635 -2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Unpolarized capacitor"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "C_0_1"
+				(polyline
+					(pts
+						(xy -2.032 -0.762) (xy 2.032 -0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 0.762) (xy 2.032 0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
 		(symbol "Device:LED"
 			(pin_numbers hide)
 			(pin_names
@@ -3288,6 +3424,12 @@
 		(uuid "1267ea40-f630-4e3a-9932-6c1a88062015")
 	)
 	(junction
+		(at 137.16 167.64)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1850c6fa-2a61-4fab-8cb7-23dc5782c6bc")
+	)
+	(junction
 		(at 168.91 118.11)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3306,10 +3448,28 @@
 		(uuid "20e14cc9-faac-4540-afd7-3b231f503d27")
 	)
 	(junction
+		(at 121.92 48.26)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2dc9c6c0-30ec-4480-98a6-f44ba4c3712c")
+	)
+	(junction
+		(at 172.72 48.26)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4c27498e-386d-4fcf-8ef0-5dd27d534454")
+	)
+	(junction
 		(at 168.91 134.62)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "88ebbada-72e3-4007-be67-5f06fad9d8c9")
+	)
+	(junction
+		(at 88.9 48.26)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8e03cb86-90e5-44e2-8625-92c3dd683c13")
 	)
 	(junction
 		(at 176.53 137.16)
@@ -3318,10 +3478,34 @@
 		(uuid "c5fdcdc3-580d-43a0-aa8f-f9b5095e039d")
 	)
 	(junction
+		(at 88.9 154.94)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c93f66c7-e0b9-4f3d-98da-f607f69ee6cc")
+	)
+	(junction
+		(at 190.5 48.26)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "dd5e990b-e54f-48f0-9216-224c70125960")
+	)
+	(junction
 		(at 137.16 154.94)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "df01fd41-461d-4932-883e-be983337b743")
+	)
+	(junction
+		(at 223.52 48.26)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e180784b-4208-47bd-a262-284ca0aa85c2")
+	)
+	(junction
+		(at 139.7 48.26)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ed89108f-0abc-4c4c-bc82-8a70eafe034a")
 	)
 	(junction
 		(at 185.42 139.7)
@@ -3409,6 +3593,16 @@
 	)
 	(wire
 		(pts
+			(xy 186.69 54.61) (xy 223.52 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "06ca7771-83a9-4cc0-b1ce-27901a2c39b7")
+	)
+	(wire
+		(pts
 			(xy 180.34 142.24) (xy 190.5 142.24)
 		)
 		(stroke
@@ -3436,6 +3630,16 @@
 			(type default)
 		)
 		(uuid "086ea990-ceec-4e93-891d-ef42e9755e3c")
+	)
+	(wire
+		(pts
+			(xy 81.28 46.99) (xy 88.9 46.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0936a9f2-d806-4720-888c-f696e765d5d4")
 	)
 	(wire
 		(pts
@@ -3479,16 +3683,6 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 167.64) (xy 137.16 154.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "15cc047a-ef4f-414f-8f16-58ebdb6cf683")
-	)
-	(wire
-		(pts
 			(xy 213.36 62.23) (xy 213.36 58.42)
 		)
 		(stroke
@@ -3496,6 +3690,26 @@
 			(type default)
 		)
 		(uuid "172ff845-bd6d-4501-9f8f-d193b9636069")
+	)
+	(wire
+		(pts
+			(xy 85.09 163.83) (xy 85.09 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1b5a8a0e-3e6b-4520-a99d-0e5c5fcdb7e3")
+	)
+	(wire
+		(pts
+			(xy 139.7 46.99) (xy 139.7 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1bda9d5b-c268-459e-8a7e-fe1f857d9b08")
 	)
 	(wire
 		(pts
@@ -3529,6 +3743,26 @@
 	)
 	(wire
 		(pts
+			(xy 137.16 167.64) (xy 137.16 171.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "32156c11-aab7-4b5d-9577-d827495f259c")
+	)
+	(wire
+		(pts
+			(xy 186.69 46.99) (xy 190.5 46.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3391bc89-becf-4fdf-97c2-5e346925a11f")
+	)
+	(wire
+		(pts
 			(xy 167.64 58.42) (xy 182.88 58.42)
 		)
 		(stroke
@@ -3546,6 +3780,16 @@
 			(type default)
 		)
 		(uuid "384d5b19-c965-4844-9927-ab22d27607fa")
+	)
+	(wire
+		(pts
+			(xy 172.72 54.61) (xy 172.72 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "38dcd3fc-bf5d-41dd-a0c5-9e57cd7264ad")
 	)
 	(wire
 		(pts
@@ -3606,6 +3850,16 @@
 			(type default)
 		)
 		(uuid "3fe176ad-a7bb-46e8-ba40-80c8724714f2")
+	)
+	(wire
+		(pts
+			(xy 137.16 154.94) (xy 137.16 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ff16c51-e95e-4cdf-8a79-4468b0973bbc")
 	)
 	(wire
 		(pts
@@ -3719,6 +3973,16 @@
 	)
 	(wire
 		(pts
+			(xy 137.16 46.99) (xy 139.7 46.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "61f38e05-cf92-459c-aa75-8e8a896bf7d7")
+	)
+	(wire
+		(pts
 			(xy 210.82 38.1) (xy 223.52 38.1)
 		)
 		(stroke
@@ -3789,6 +4053,16 @@
 	)
 	(wire
 		(pts
+			(xy 63.5 59.69) (xy 48.26 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7c335afb-400b-4cea-9379-bea0b7dce926")
+	)
+	(wire
+		(pts
 			(xy 234.95 38.1) (xy 260.35 38.1)
 		)
 		(stroke
@@ -3826,6 +4100,26 @@
 			(type default)
 		)
 		(uuid "8676d6a7-5594-4f63-8727-e3c9395c1080")
+	)
+	(wire
+		(pts
+			(xy 223.52 54.61) (xy 223.52 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "939060c3-5249-4b61-ad33-cc7488abd5fa")
+	)
+	(wire
+		(pts
+			(xy 190.5 46.99) (xy 190.5 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "93a9ed81-ecc4-474e-a608-73354e0f3f2f")
 	)
 	(wire
 		(pts
@@ -4069,6 +4363,36 @@
 	)
 	(wire
 		(pts
+			(xy 48.26 59.69) (xy 48.26 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c6062a85-e790-41f5-a958-9fab9c76f0a5")
+	)
+	(wire
+		(pts
+			(xy 137.16 54.61) (xy 172.72 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c74af965-a3da-41be-a47f-b69e053866f4")
+	)
+	(wire
+		(pts
+			(xy 81.28 54.61) (xy 121.92 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cce9f1ee-ab38-4de3-918c-18b901ad0847")
+	)
+	(wire
+		(pts
 			(xy 149.86 36.83) (xy 149.86 38.1)
 		)
 		(stroke
@@ -4076,6 +4400,16 @@
 			(type default)
 		)
 		(uuid "d48fff42-9671-4605-8333-6ddcbb7a48ce")
+	)
+	(wire
+		(pts
+			(xy 63.5 67.31) (xy 48.26 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d64e407e-8802-4baa-91b0-223232706836")
 	)
 	(wire
 		(pts
@@ -4109,6 +4443,16 @@
 	)
 	(wire
 		(pts
+			(xy 121.92 54.61) (xy 121.92 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ddee14dc-7857-4a7a-acae-59eaa02b3194")
+	)
+	(wire
+		(pts
 			(xy 176.53 118.11) (xy 168.91 118.11)
 		)
 		(stroke
@@ -4119,6 +4463,16 @@
 	)
 	(wire
 		(pts
+			(xy 85.09 154.94) (xy 88.9 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dfbc90c6-26af-403f-ad18-17709179ba7d")
+	)
+	(wire
+		(pts
 			(xy 180.34 144.78) (xy 190.5 144.78)
 		)
 		(stroke
@@ -4126,6 +4480,16 @@
 			(type default)
 		)
 		(uuid "e088e609-3d7f-4fbc-9be8-b2bf3caa2299")
+	)
+	(wire
+		(pts
+			(xy 48.26 67.31) (xy 48.26 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ea794664-a7e7-4d5f-b4b8-79780d68e1c5")
 	)
 	(wire
 		(pts
@@ -4169,6 +4533,16 @@
 	)
 	(wire
 		(pts
+			(xy 88.9 46.99) (xy 88.9 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f9796adf-8d52-4547-a88e-8d28ebd1981d")
+	)
+	(wire
+		(pts
 			(xy 168.91 118.11) (xy 168.91 119.38)
 		)
 		(stroke
@@ -4176,6 +4550,16 @@
 			(type default)
 		)
 		(uuid "fb550244-2a88-4e0a-9828-ddbd6f9385fa")
+	)
+	(wire
+		(pts
+			(xy 85.09 171.45) (xy 137.16 171.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fd5ea2aa-fbed-403c-8412-2cd4f2248d0e")
 	)
 	(wire
 		(pts
@@ -5769,6 +6153,146 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 85.09 167.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "36fe9f57-cc96-4be7-8776-71c0167ac258")
+		(property "Reference" "C5"
+			(at 88.9 166.3699 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 88.9 168.9099 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Radial_D6.3mm_H5.0mm_P2.50mm"
+			(at 86.0552 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 85.09 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 85.09 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "aace1bfc-be05-4101-91fe-f52a2d5a19c9")
+		)
+		(pin "1"
+			(uuid "44a80a09-f946-4437-93fb-f2e90cdb8c73")
+		)
+		(instances
+			(project "tristalor_2"
+				(path "/935e82ff-b295-4d17-b66a-682e1fdc2159"
+					(reference "C5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 137.16 50.8 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "3a13903f-8e97-41b4-8a3c-15bed7651a2e")
+		(property "Reference" "C3"
+			(at 140.97 49.5299 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 140.97 52.0699 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Radial_D6.3mm_H5.0mm_P2.50mm"
+			(at 138.1252 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 137.16 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 137.16 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "1e507781-4594-4431-b282-f84593b44c75")
+		)
+		(pin "1"
+			(uuid "947063f3-aef2-4f5d-b302-cf75f89e3d5a")
+		)
+		(instances
+			(project "tristalor_2"
+				(path "/935e82ff-b295-4d17-b66a-682e1fdc2159"
+					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GNDREF")
 		(at 38.1 49.53 0)
 		(unit 1)
@@ -6264,6 +6788,76 @@
 			(project "tristalor_2"
 				(path "/935e82ff-b295-4d17-b66a-682e1fdc2159"
 					(reference "J2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 186.69 50.8 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "640d3a1f-16e1-40a3-9c6e-fc6ab287e3df")
+		(property "Reference" "C4"
+			(at 190.5 49.5299 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 190.5 52.0699 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Radial_D6.3mm_H5.0mm_P2.50mm"
+			(at 187.6552 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 186.69 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 186.69 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "4e035d9d-286f-4415-8740-1e2646c67879")
+		)
+		(pin "1"
+			(uuid "2fb963aa-88f7-4c92-bb98-c01d52572e18")
+		)
+		(instances
+			(project "tristalor_2"
+				(path "/935e82ff-b295-4d17-b66a-682e1fdc2159"
+					(reference "C4")
 					(unit 1)
 				)
 			)
@@ -6852,6 +7446,76 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 81.28 50.8 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8ddc1282-9995-4f62-931e-95100d5fea50")
+		(property "Reference" "C2"
+			(at 85.09 49.5299 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 85.09 52.0699 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Radial_D6.3mm_H5.0mm_P2.50mm"
+			(at 82.2452 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 81.28 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 81.28 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "1ff7fcbb-b617-42b5-be55-d2e435e64044")
+		)
+		(pin "1"
+			(uuid "13240193-8883-41c4-95f1-8933024500ba")
+		)
+		(instances
+			(project "tristalor_2"
+				(path "/935e82ff-b295-4d17-b66a-682e1fdc2159"
+					(reference "C2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GNDREF")
 		(at 260.35 62.23 0)
 		(mirror y)
@@ -7254,6 +7918,76 @@
 			(project "tristalor_2"
 				(path "/935e82ff-b295-4d17-b66a-682e1fdc2159"
 					(reference "#PWR09")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 63.5 63.5 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "aac9e9bf-c237-46d2-ad3d-8213ee193f12")
+		(property "Reference" "C1"
+			(at 67.31 62.2299 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 67.31 64.7699 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Radial_D6.3mm_H5.0mm_P2.50mm"
+			(at 64.4652 67.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 63.5 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 63.5 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "65aee3ab-9263-4e04-b480-02110a17cc3b")
+		)
+		(pin "1"
+			(uuid "f3a59679-1322-4e4c-bf61-22da39f9f032")
+		)
+		(instances
+			(project ""
+				(path "/935e82ff-b295-4d17-b66a-682e1fdc2159"
+					(reference "C1")
 					(unit 1)
 				)
 			)

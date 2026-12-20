@@ -1,4 +1,4 @@
-26845643546311917
+24706682477239469
 Audio_Module
 Reverb_BTDR-1H
 Digital Reverberation Unit, http://www.belton.co.kr/inc/downfile.php?seq=17&file=pdf (footprint from http://www.uk-electronic.de/PDF/BTDR-1.pdf)
@@ -68586,14 +68586,14 @@ CPLD_3064_D
 30
 30
 New_Library
-PCB_M
+LED_BAR
 
 
 0
-63
-2
+20
+20
 New_Library
-PCB_M2
+PCB_M
 
 
 0
@@ -68606,6 +68606,13 @@ Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W le
 0
 2
 2
+New_Library
+TFT_8pin
+
+
+0
+8
+8
 New_Library
 Transistor
 TO-92L leads in-line (large body variant of TO-92), also known as TO-226, wide, drill 0.75mm (see https://www.diodes.com/assets/Package-Files/TO92L.pdf and http://www.ti.com/lit/an/snoa059/snoa059.pdf)
