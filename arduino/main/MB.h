@@ -109,7 +109,7 @@ class MB {
         output.write(OUTOFF, 0, 4, mis >= 3);
         prevMis = mis;
 
-        if (mis >= 3) miss();
+        if (!INF && mis >= 3) miss();
       }
     }
 };

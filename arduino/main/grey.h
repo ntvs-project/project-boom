@@ -88,6 +88,7 @@ class Grey {
     }
 
     void miss() {
+      if (DEBUG) Serial.println(F("grey | mis"));
       mis++;
 
       strcpy(led, "11111111");
@@ -97,7 +98,7 @@ class Grey {
     void enable() {
       idx = 0;
       strcpy(led, "11111111");
-      input.clear(INOFF, 0, 2);
+      // input.clear(INOFF, 0, 2);
       output.writeRange(OUTOFF, 0, 0, 0, 7, led);
     }
 

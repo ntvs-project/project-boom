@@ -140,15 +140,15 @@ class Trislator {
           uint8_t n = 4 * i + j;
           bitWrite(prevButtonState, n, bitRead(buttonState, n));
           bitWrite(buttonState,     n, input.readRaw(INOFF, 0, j));
-          // Serial.print(input.readRaw(INOFF, 0, j));
+          Serial.print(input.readRaw(INOFF, 0, j));
         }
         
         output.write(OUTOFF, 2, 3 + i, true);
         output.simpleUpdate();
 
-        // Serial.print(F(" "));
+        Serial.print(F(" "));
       }
-      // Serial.println();
+      Serial.println();
     }
 
     bool checkButton(int btn) {
@@ -327,6 +327,7 @@ class Trislator {
     }
 
     void miss() {
+      if (DEBUG) Serial.println(F("trislator | mis"));
       mis++;
     }
 

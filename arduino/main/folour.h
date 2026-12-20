@@ -126,6 +126,7 @@ class Folour {
     }
 
     void miss() {
+      if (DEBUG) Serial.println(F("folour | mis"));
       mis++;
     }
 

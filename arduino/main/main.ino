@@ -1,9 +1,8 @@
 // SINGLE, FULL
 #define FULL
-// DEBUG
 #define DEBUG true
-// true, false
-#define FORCE_ENABLE_BYCR false
+#define INF false
+#define FORCE_ENABLE_BYCR true
 
 #include <ezBuzzer.h>
 #include <TM1637Display.h>
@@ -29,7 +28,7 @@ unsigned long seed;
 Output output(8, 9, 10, OUTPUT_AMOUNT);
 Input input(11, 12, 13, INPUT_AMOUNT);
 
-TM1637Display timer(CLK, DIO, 10); // CLK DIO
+TM1637Display timer(CLK, DIO, 10);
 ezBuzzer buzzer(BUZZER, BUZZER_TYPE_PASSIVE);
 
 #include "MB.h"
@@ -46,7 +45,9 @@ MB mb(0, 0);
 Folour folour(1, 0);
 Grey   grey  (3, 1);
 Caesar caesar(3, 1);
-Trislator trislator(5, 2);
+Tros   tros  (5, 2);
+
+// Trislator trislator(5, 2);
 // Tros tros(8, 3);
 #endif
 
@@ -79,8 +80,8 @@ void setup() {
   folour.init();
   if (Y != B) { grey.init(); }
   else { caesar.init(); }
-  trislator.init();
-  // tros.init();
+  // trislator.init();
+  tros.init();
   #endif
 
   #ifdef SINGLE // CHANGE
@@ -90,7 +91,7 @@ void setup() {
 }
 
 void loop() {
-  if (DEBUG) {
+  if (INF) {
     mis = 0;
     mb.resetTimer();
   }
@@ -118,8 +119,8 @@ void loop() {
     if (Y != B) { grey.loop(); }
     else { caesar.loop(); }
   }
-  if (!trislator.finished) trislator.loop();
-  // if (!tros.finished) tros.loop();
+  // if (!trislator.finished) trislator.loop();
+  if (!tros.finished) tros.loop();
   #endif
 
   #ifdef SINGLE // CHANGE

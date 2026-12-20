@@ -91,6 +91,7 @@ class Tros {
     }
 
     void miss() {
+      if (DEBUG) Serial.println(F("tros | mis"));
       mis++;
     }
 
