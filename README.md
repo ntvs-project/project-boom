@@ -1,5 +1,5 @@
 
-# Project BOOM!<br>孩子，你炸了！
+# Project BOOM!
 
 - Zina `#ffccdd`
 - Kuku `#ffdd44`
