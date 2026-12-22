@@ -2,14 +2,14 @@
 #define FULL
 #define DEBUG true
 #define INF false
-#define FORCE_ENABLE_BYCR true
+#define FORCE_ENABLE_BYCR false
 
 #include <ezBuzzer.h>
 #include <TM1637Display.h>
 
 #define OUTPUT_AMOUNT 10
 #define INPUT_AMOUNT  10
-#define BOARD_AMOUNT  3
+#define BOARD_AMOUNT  4
 
 #include "output_new.h"
 #include "input_new.h"
@@ -45,10 +45,8 @@ MB mb(0, 0);
 Folour folour(1, 0);
 Grey   grey  (3, 1);
 Caesar caesar(3, 1);
-Tros   tros  (5, 2);
-
-// Trislator trislator(5, 2);
-// Tros tros(8, 3);
+Trislator trislator(5, 2);
+Tros tros(8, 3);
 #endif
 
 #ifdef SINGLE // CHANGE
@@ -80,7 +78,7 @@ void setup() {
   folour.init();
   if (Y != B) { grey.init(); }
   else { caesar.init(); }
-  // trislator.init();
+  trislator.init();
   tros.init();
   #endif
 
@@ -119,7 +117,7 @@ void loop() {
     if (Y != B) { grey.loop(); }
     else { caesar.loop(); }
   }
-  // if (!trislator.finished) trislator.loop();
+  if (!trislator.finished) trislator.loop();
   if (!tros.finished) tros.loop();
   #endif
 

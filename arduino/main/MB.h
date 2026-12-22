@@ -53,6 +53,7 @@ class MB {
       Y  = (YB >> 1);
       B  = (YB % 2);
 
+      Serial.print(F("0x7A_69_6E_61::Q7F2"));
       Serial.println(F("\n-----------------"));
       Serial.println(F("  Project BOOM"));
       Serial.print  (F("     YB: "));
@@ -67,6 +68,7 @@ class MB {
     void updateTimer() {
       blink = !blink;
 
+      if (minute == 5 && second == 29) Serial.println(F("MB | OK"));
       if (blink) {
         if (second != 0) {
           second--;
