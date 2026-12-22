@@ -122,6 +122,7 @@ class Caesar {
         idx = 0;
         // Serial.print(F("user: "));
         // Serial.println(user);
+        if (strcmp(user, "0011") == 0) Serial.println(F("caesar: ..--"));
         return (strcmp(user, morseCode[answer]) == 0);
       } else {
         return -1;
@@ -134,7 +135,9 @@ class Caesar {
 
       output.write(OUTOFF, 1, 0, 1);
       output.writeRange(OUTOFF, 0, 0, 0, 7, "00000000");
-      finished++;
+      finished = true;
+      moduleFinished++;
+      
       while (true) {
         output.simpleUpdate();
         buzzer.turnOFF();
@@ -153,7 +156,7 @@ class Caesar {
     void enable() {
       idx = 0;
       strcpy(led, ledBackup);
-      // input.clear(INOFF, 0, 2);
+      input.clear(INOFF, 0, 2);
       output.writeRange(OUTOFF, 0, 0, 0, 7, led);
     }
 

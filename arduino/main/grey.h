@@ -80,6 +80,7 @@ class Grey {
       output.writeRange(OUTOFF, 0, 0, 0, 7, "00000000");
       finished = true;
       moduleFinished++;
+      
       while (true) {
         output.simpleUpdate();
         buzzer.turnOFF();
@@ -98,7 +99,7 @@ class Grey {
     void enable() {
       idx = 0;
       strcpy(led, "11111111");
-      // input.clear(INOFF, 0, 2);
+      input.clear(INOFF, 0, 2);
       output.writeRange(OUTOFF, 0, 0, 0, 7, led);
     }
 
