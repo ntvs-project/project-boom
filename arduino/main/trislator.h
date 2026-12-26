@@ -143,12 +143,12 @@ class Trislator {
           Serial.print(input.readRaw(INOFF, 0, j));
         }
         
-        output.write(OUTOFF, 2, 3 + i, true);
+        // output.write(OUTOFF, 2, 3 + i, true);
         output.simpleUpdate();
 
-        Serial.print(F(" "));
+        // Serial.print(F(" "));
       }
-      Serial.println();
+      // Serial.println();
     }
 
     bool checkButton(int btn) {
