@@ -10,6 +10,7 @@
 #define OUTPUT_AMOUNT 10
 #define INPUT_AMOUNT  10
 #define BOARD_AMOUNT  4
+// #define INPUT_FAST
 
 #include "output_new.h"
 #include "input_new.h"
@@ -23,6 +24,8 @@
 uint8_t YB, Y, B, mis;
 uint8_t moduleFinished = 0;
 bool    bycrEnabled = false;
+bool    firstUpdate = true;
+uint8_t updateTime  = 0;
 unsigned long seed;
 
 Output output(8, 9, 10, OUTPUT_AMOUNT);
@@ -94,8 +97,15 @@ void loop() {
     mb.resetTimer();
   }
 
+  if (firstUpdate) updateTime = micros();
   output.simpleUpdate();
   input.update();
+  if (firstUpdate) {
+    updateTime = micros() - updateTime;
+    firstUpdate = false;
+    Serial.print(F("update time (ms): "));
+    Serial.println(updateTime);
+  }
 
   #ifdef FULL
   mb.loop();

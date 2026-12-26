@@ -1,5 +1,5 @@
 
-enum trislatorSegmentEnum { D, D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, DA, DB, DC, DD, DE, DF, DG, DH, DI, DJ, DL, DN, DO, DP, DQ, DS, DT, DU, DY, DZ, DDEG, DEQ, D_ };
+enum trislatorSegmentEnum { D, D0, D1, D2, D3, D4, D5, D6, D7, D8, D9, DA, DB, DC, DD, DE, DF, DG, DH, DI, DJ, DL, DN, DO, DP, DR, DS, DT, DU, DY, DZ, DDEG, DEQ, D_ };
 enum trislatorButtonEnum  { BTN1, BTN2, BTN3, BTNA, BTN4, BTN5, BTN6, BTNB, BTN7, BTN8, BTN9, BTNC, BTNK, BTN0, BTNH, BTND };
 enum trislatorDigitStateEnum { DIGIT_ON, DIGIT_OFF };
 const char trislatorSegment[][8] PROGMEM = {
@@ -29,7 +29,7 @@ const char trislatorSegment[][8] PROGMEM = {
   "0010101", // DN
   "0011101", // DO
   "1100111", // DP
-  "1110011", // DQ
+  "0000101", // DR
   "1011011", // DS
   "0001111", // DT
   "0111110", // DU
@@ -44,37 +44,37 @@ const char trislatorSegment[][8] PROGMEM = {
 const uint8_t memTrislatorTrigPatternsLength = 30;
 const uint8_t memTrislatorTrigPatterns[][2][5] PROGMEM = {
   { { DS, DI, DN, D0, D3 }, { D0, D0, D5, D2 } },
-  { { DS, DI, DN, D1, D1 }, { D0, D1, D9, D1 } },
-  { { DS, DI, DN, D1, D8 }, { D0, D3, D0, D9 } },
-  { { DS, DI, DN, D2, D7 }, { D0, D4, D5, D4 } },
+  // { { DS, DI, DN, D1, D1 }, { D0, D1, D9, D1 } },
+  // { { DS, DI, DN, D1, D8 }, { D0, D3, D0, D9 } },
+  // { { DS, DI, DN, D2, D7 }, { D0, D4, D5, D4 } },
   { { DS, DI, DN, D3, D5 }, { D0, D5, D7, D4 } },
-  { { DS, DI, DN, D4, D2 }, { D0, D6, D6, D9 } },
-  { { DS, DI, DN, D5, D1 }, { D0, D7, D7, D7 } },
-  { { DS, DI, DN, D5, D9 }, { D0, D8, D5, D7 } },
+  // { { DS, DI, DN, D4, D2 }, { D0, D6, D6, D9 } },
+  // { { DS, DI, DN, D5, D1 }, { D0, D7, D7, D7 } },
+  // { { DS, DI, DN, D5, D9 }, { D0, D8, D5, D7 } },
   { { DS, DI, DN, D6, D6 }, { D0, D9, D1, D4 } },
-  { { DS, DI, DN, D7, D3 }, { D0, D9, D5, D6 } },
+  // { { DS, DI, DN, D7, D3 }, { D0, D9, D5, D6 } },
 
   { { DT, DA, DN, D0, D8 }, { D0, D1, D4, D1 } },
-  { { DT, DA, DN, D1, D5 }, { D0, D2, D6, D8 } },
-  { { DT, DA, DN, D2, D3 }, { D0, D4, D2, D4 } },
-  { { DT, DA, DN, D3, D1 }, { D0, D6, D0, D1 } },
+  // { { DT, DA, DN, D1, D5 }, { D0, D2, D6, D8 } },
+  // { { DT, DA, DN, D2, D3 }, { D0, D4, D2, D4 } },
+  // { { DT, DA, DN, D3, D1 }, { D0, D6, D0, D1 } },
   { { DT, DA, DN, D3, D9 }, { D0, D8, D1, D0 } },
-  { { DT, DA, DN, D4, D6 }, { D1, D0, D3, D6 } },
-  { { DT, DA, DN, D5, D4 }, { D1, D3, D7, D6 } },
-  { { DT, DA, DN, D6, D1 }, { D1, D8, D0, D4 } },
+  // { { DT, DA, DN, D4, D6 }, { D1, D0, D3, D6 } },
+  // { { DT, DA, DN, D5, D4 }, { D1, D3, D7, D6 } },
+  // { { DT, DA, DN, D6, D1 }, { D1, D8, D0, D4 } },
   { { DT, DA, DN, D6, D9 }, { D2, D6, D0, D5 } },
-  { { DT, DA, DN, D7, D6 }, { D4, D0, D1, D1 } },
+  // { { DT, DA, DN, D7, D6 }, { D4, D0, D1, D1 } },
 
   { { DS, DE, DC, D2, D9 }, { D1, D1, D4, D3 } },
-  { { DS, DE, DC, D3, D0 }, { D1, D1, D5, D5 } },
-  { { DS, DE, DC, D3, D4 }, { D1, D2, D0, D6 } },
-  { { DS, DE, DC, D4, D0 }, { D1, D3, D0, D5 } },
+  // { { DS, DE, DC, D3, D0 }, { D1, D1, D5, D5 } },
+  // { { DS, DE, DC, D3, D4 }, { D1, D2, D0, D6 } },
+  // { { DS, DE, DC, D4, D0 }, { D1, D3, D0, D5 } },
   { { DS, DE, DC, D4, D3 }, { D1, D3, D6, D7 } },
-  { { DS, DE, DC, D5, D5 }, { D1, D7, D4, D3 } },
-  { { DS, DE, DC, D6, D5 }, { D2, D3, D6, D6 } },
-  { { DS, DE, DC, D6, D7 }, { D2, D5, D5, D9 } },
+  // { { DS, DE, DC, D5, D5 }, { D1, D7, D4, D3 } },
+  // { { DS, DE, DC, D6, D5 }, { D2, D3, D6, D6 } },
+  // { { DS, DE, DC, D6, D7 }, { D2, D5, D5, D9 } },
   { { DS, DE, DC, D7, D0 }, { D2, D9, D2, D4 } },
-  { { DS, DE, DC, D7, D7 }, { D4, D4, D4, D5 } },
+  // { { DS, DE, DC, D7, D7 }, { D4, D4, D4, D5 } },
 };
 
 const uint8_t memTrislatorVocabPatternsLength = 26;
@@ -85,7 +85,8 @@ const uint8_t memTrislatorVocabPatterns[][2][6] PROGMEM = {
   { { DG, DL, D_, DN, DC, DE }, { DA } },
   { { DS, D_, DF, DE, DT, DY }, { DA } },
   { { DS, DI, DG, DN, D_, DL }, { DA } },
-  { { DT, D_, DL, DE, DN, DT }, { DA } }, // 7
+  { { DT, D_, DL, DE, DN, DT }, { DA } },
+  { { DF, D_, DU, DL, DT, D  }, { DA } }, // 8
 
   { { D_, DO, DU, DN, DC, DE }, { DB } },
   { { D_, DL, DE, DS, DS, D  }, { DB } },
@@ -97,9 +98,8 @@ const uint8_t memTrislatorVocabPatterns[][2][6] PROGMEM = {
   { { DA, DS, DP, DE, D_, DT }, { DC } },
   { { D_, DO, DU, DP, DL, DE }, { DC } },
   { { DE, D_, DH, DO, DE, DD }, { DC } },
-  { { DE, D_, DH, DO, DE, DS }, { DC } },
   { { DE, DF, DF, DE, D_, DT }, { DC } },
-  { { DO, DC, D_, DU, DP, DY }, { DC } }, // 7
+  { { DO, DC, D_, DU, DP, DY }, { DC } }, // 6
 
   { { DD, DE, DF, DE, DN, D_ }, { DD } },
   { { D_, DE, DS, DI, DG, DN }, { DD } },
@@ -118,7 +118,7 @@ class Trislator {
     const uint8_t DIGIT_BTN_LIST[10] = { BTN0, BTN1, BTN2, BTN3, BTN4, BTN5, BTN6, BTN7, BTN8, BTN9 };
     const uint8_t CHAR_BTN_LIST[4] = { BTNA, BTNB, BTNC, BTND };
 
-    const uint8_t MAX_ITERATION = 3;
+    const uint8_t MAX_ITERATION = 1;
     uint8_t iteration = 0;
     uint8_t phase = 1;
     uint8_t patternTrig[5];
@@ -157,6 +157,7 @@ class Trislator {
 
     void processInput() {
       if (checkButton(BTNH)) {
+        if (DEBUG) Serial.println(F("trislator | pressed: #"));
         if (phase == 1) {
           if (user[0] == answer[0] &&
               user[1] == answer[1] &&
@@ -182,6 +183,7 @@ class Trislator {
       }
 
       if (checkButton(BTNK)) {
+        if (DEBUG) Serial.println(F("trislator | pressed: *"));
         if (inputIdx <= (phase == 1 ? 0 : 4)) return;
         inputIdx--;
         user[inputIdx] = D_;
@@ -191,6 +193,10 @@ class Trislator {
 
       for (int i=0; i<4; i++) {
         if (checkButton(BTNA + 4*i)) {
+          if (DEBUG) {
+            Serial.print(F("trislator | pressed: "));
+            Serial.println('A' + i);
+          }
           if (phase == 1) return miss();
           user[inputIdx] = DA + i;
           inputIdx++;
@@ -199,6 +205,10 @@ class Trislator {
 
       for (int i=0; i<10; i++) {
         if (checkButton(DIGIT_BTN_LIST[i])) {
+          if (DEBUG) {
+            Serial.print(F("trislator | pressed: "));
+            Serial.println('0' + i);
+          }
           if (phase == 2) return miss();
           user[inputIdx] = D0 + i;
           inputIdx++;
