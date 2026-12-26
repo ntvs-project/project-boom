@@ -140,10 +140,10 @@ class Trislator {
           uint8_t n = 4 * i + j;
           bitWrite(prevButtonState, n, bitRead(buttonState, n));
           bitWrite(buttonState,     n, input.readRaw(INOFF, 0, j));
-          Serial.print(input.readRaw(INOFF, 0, j));
+          // Serial.print(input.readRaw(INOFF, 0, j));
         }
         
-        // output.write(OUTOFF, 2, 3 + i, true);
+        output.write(OUTOFF, 2, 3 + i, true);
         output.simpleUpdate();
 
         // Serial.print(F(" "));
