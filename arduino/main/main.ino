@@ -24,7 +24,7 @@
 uint8_t YB, Y, B, mis;
 uint8_t moduleFinished = 0;
 bool    bycrEnabled = false;
-bool    firstUpdate = true;
+uint8_t updateAmount = 0;
 uint8_t updateTime  = 0;
 unsigned long seed;
 
@@ -97,12 +97,12 @@ void loop() {
     mb.resetTimer();
   }
 
-  if (firstUpdate) updateTime = micros();
+  if (updateAmount < 10) updateTime = micros();
   output.simpleUpdate();
   input.update();
-  if (firstUpdate) {
+  if (updateAmount < 10) {
     updateTime = micros() - updateTime;
-    firstUpdate = false;
+    updateAmount++;
     Serial.print(F("update time (ms): "));
     Serial.println(updateTime);
   }
