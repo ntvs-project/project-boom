@@ -10,7 +10,7 @@
 #define OUTPUT_AMOUNT 10
 #define INPUT_AMOUNT  10
 #define BOARD_AMOUNT  4
-// #define INPUT_FAST
+#define INPUT_FAST
 
 #include "output_new.h"
 #include "input_new.h"
