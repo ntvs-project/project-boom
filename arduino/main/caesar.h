@@ -156,7 +156,7 @@ class Caesar {
     void enable() {
       idx = 0;
       strcpy(led, ledBackup);
-      // input.clear(INOFF, 0, 2);
+      input.clear(INOFF, 0, 2);
       output.writeRange(OUTOFF, 0, 0, 0, 7, led);
     }
 

@@ -10,10 +10,9 @@
 #define OUTPUT_AMOUNT 10
 #define INPUT_AMOUNT  10
 #define BOARD_AMOUNT  4
-// #define INPUT_FAST
 
-#include "output.h"
-#include "input.h"
+#include "output_new.h"
+#include "input_new.h"
 
 #define CLK 3
 #define DIO 4
