@@ -195,7 +195,8 @@ class Trislator {
         if (checkButton(BTNA + 4*i)) {
           if (DEBUG) {
             Serial.print(F("trislator | pressed: "));
-            Serial.println('A' + i);
+            Serial.write('A' + i);
+            Serial.println();
           }
           if (phase == 1) return miss();
           user[inputIdx] = DA + i;

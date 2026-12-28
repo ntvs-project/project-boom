@@ -106,7 +106,7 @@ class Tros {
       for (int i=0; i<4; i++) user[i] = 3 - input.readRaw(INOFF, 0, 2*i) * 2 - input.readRaw(INOFF, 0, 2*i+1);
       allInserted = (ins[0] == 0 && ins[1] == 0 && ins[2] == 0 && ins[3] == 0);
 
-      if (input.readReleased(INOFF, 1, 4)) {
+      if (!finished && input.readReleased(INOFF, 1, 4)) {
         if (DEBUG) {
           Serial.println();
           Serial.println(F("tros | pressed"));
@@ -122,9 +122,11 @@ class Tros {
 
         if (allInserted) {
           if (Y != B && user[0] == answer[0] && user[1] == answer[1] && user[2] == answer[2] && user[3] == answer[3] ||
-              Y == B && user[0] == answer[3] && user[1] == answer[2] && user[2] == answer[1] && user[3] == answer[0]) iteration++;
-        } else {
-          miss();
+              Y == B && user[0] == answer[3] && user[1] == answer[2] && user[2] == answer[1] && user[3] == answer[0]) {
+            iteration++;
+          } else {
+            miss();
+          }
         }
       }
 
