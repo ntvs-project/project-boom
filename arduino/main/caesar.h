@@ -122,7 +122,7 @@ class Caesar {
         idx = 0;
         // Serial.print(F("user: "));
         // Serial.println(user);
-        if (strcmp(user, "0011") == 0) Serial.println(F("caesar: ..--"));
+        if (strcmp(user, "0011") == 0) Serial.println(F("caesar | ..--"));
         return (strcmp(user, morseCode[answer]) == 0);
       } else {
         return -1;
