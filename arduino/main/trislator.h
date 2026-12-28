@@ -41,7 +41,7 @@ const char trislatorSegment[][8] PROGMEM = {
   "0001000", // D_
 };
 
-const uint8_t memTrislatorTrigPatternsLength = 30;
+const uint8_t memTrislatorTrigPatternsLength = 9;
 const uint8_t memTrislatorTrigPatterns[][2][5] PROGMEM = {
   { { DS, DI, DN, D0, D3 }, { D0, D0, D5, D2 } },
   // { { DS, DI, DN, D1, D1 }, { D0, D1, D9, D1 } },
