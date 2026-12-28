@@ -48,8 +48,10 @@ MB mb(0, 0);
 Folour folour(1, 0);
 Grey   grey  (3, 1);
 Caesar caesar(3, 1);
-Trislator trislator(5, 2);
-Tros tros(8, 3);
+// Trislator trislator(5, 2);
+// Tros tros(8, 3);
+Tros tros(5, 2);
+Trislator trislator(6, 4);
 #endif
 
 #ifdef SINGLE // CHANGE
