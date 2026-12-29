@@ -7,9 +7,18 @@
 #include <ezBuzzer.h>
 #include <TM1637Display.h>
 
+#ifdef FULL
 #define OUTPUT_AMOUNT 10
 #define INPUT_AMOUNT  10
 #define BOARD_AMOUNT  4
+#endif
+
+#ifdef SINGLE // CHANGE
+#define OUTPUT_AMOUNT 3
+#define INPUT_AMOUNT  1
+#define BOARD_AMOUNT  1
+#endif
+
 
 #include "output_new.h"
 #include "input_new.h"
