@@ -1,5 +1,5 @@
 // SINGLE, FULL
-#define FULL
+#define SINGLE
 #define DEBUG true
 #define INF false
 #define FORCE_ENABLE_BYCR false
@@ -55,7 +55,7 @@ Trislator trislator(6, 4);
 
 #ifdef SINGLE // CHANGE
 MB mb(9, 9);
-Tros tros(0, 0);
+Trislator trislator(0, 0);
 #endif
 
 // #ifdef FULL
@@ -88,7 +88,7 @@ void setup() {
 
   #ifdef SINGLE // CHANGE
   mb.init();
-  tros.init();
+  trislator.init();
   #endif
 }
 
@@ -134,6 +134,6 @@ void loop() {
 
   #ifdef SINGLE // CHANGE
   mb.loop();
-  if (!tros.finished) tros.loop();
+  if (!trislator.finished) trislator.loop();
   #endif
 }
