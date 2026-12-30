@@ -1,8 +1,8 @@
 // SINGLE, FULL
 #define SINGLE
 #define DEBUG true
-#define INF false
-#define FORCE_ENABLE_BYCR false
+#define INF true
+#define FORCE_ENABLE_BYCR true
 
 #include <ezBuzzer.h>
 #include <TM1637Display.h>
@@ -10,15 +10,14 @@
 #ifdef FULL
 #define OUTPUT_AMOUNT 10
 #define INPUT_AMOUNT  10
-#define BOARD_AMOUNT  4
+#define BOARD_AMOUNT  3
 #endif
 
 #ifdef SINGLE // CHANGE
-#define OUTPUT_AMOUNT 3
-#define INPUT_AMOUNT  1
+#define OUTPUT_AMOUNT 1
+#define INPUT_AMOUNT  2
 #define BOARD_AMOUNT  1
 #endif
-
 
 #include "output_new.h"
 #include "input_new.h"
@@ -56,15 +55,14 @@ MB mb(0, 0);
 Folour folour(1, 0);
 Grey   grey  (3, 1);
 Caesar caesar(3, 1);
-// Trislator trislator(5, 2);
-// Tros tros(8, 3);
 Tros tros(5, 2);
-Trislator trislator(6, 4);
+// Trislator trislator(6, 4);
 #endif
 
 #ifdef SINGLE // CHANGE
 MB mb(9, 9);
 Trislator trislator(0, 0);
+// Tros tros(0, 0);
 #endif
 
 // #ifdef FULL
@@ -86,12 +84,30 @@ void setup() {
   pinMode(YELLOW, OUTPUT);
   pinMode(BLUE  , OUTPUT);
 
+  Serial.println("MB | test begins");
+    #ifdef FULL
+    mb.test();
+    folour.test();
+    if (Y != B) { grey.test(); }
+    else { caesar.test(); }
+    // trislator.test();
+    tros.test();
+    #endif
+
+    #ifdef SINGLE // CHANGE
+    mb.test();
+    trislator.test();
+    #endif
+  output.simpleUpdate();
+  delay(1000);
+  Serial.println("MB | test ends");
+
   #ifdef FULL
   mb.init();
   folour.init();
   if (Y != B) { grey.init(); }
   else { caesar.init(); }
-  trislator.init();
+  // trislator.init();
   tros.init();
   #endif
 
@@ -107,14 +123,25 @@ void loop() {
     mb.resetTimer();
   }
 
-  if (updateAmount < 10) updateTime = micros();
+  if (DEBUG) {
+    if (updateAmount == 0) Serial.print(F("update time: "));
+    if (updateAmount < 10) updateTime = micros();
+  }
+
   output.simpleUpdate();
   input.update();
-  if (updateAmount < 10) {
-    updateTime = micros() - updateTime;
-    updateAmount++;
-    Serial.print(F("update time (ms): "));
-    Serial.println(updateTime);
+
+  if (DEBUG) {
+    if (updateAmount < 10) {
+      updateTime = micros() - updateTime;
+      updateAmount++;
+      Serial.print(updateTime);
+      Serial.print(F("ms "));
+    }
+    if (updateAmount == 10) {
+      Serial.println();
+      updateAmount++;
+    }
   }
 
   #ifdef FULL
@@ -123,7 +150,7 @@ void loop() {
   if (!folour.finished) folour.loop();
 
   if (FORCE_ENABLE_BYCR || moduleFinished == BOARD_AMOUNT - 1) {
-    if (!bycrEnabled) {
+    if (!bycrEnabled && updateAmount > 10) {
       bycrEnabled = true;
       if (Y != B) {
         grey.enable();
@@ -137,7 +164,7 @@ void loop() {
     if (Y != B) { grey.loop(); }
     else { caesar.loop(); }
   }
-  if (!trislator.finished) trislator.loop();
+  // if (!trislator.finished) trislator.loop();
   if (!tros.finished) tros.loop();
   #endif
 

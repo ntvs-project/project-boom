@@ -55,6 +55,10 @@ class Tros {
       INOFF  = inputOffset;
     }
 
+    void test() {
+      output.writeRange(OUTOFF, 0, 1, 0, 7, "11111111");
+    }
+
     void init() {
       output.write(OUTOFF, 0, 0, false); // amber
       output.write(OUTOFF, 0, 2, false); // green
@@ -127,6 +131,8 @@ class Tros {
           } else {
             miss();
           }
+        } else {
+          miss();
         }
       }
 

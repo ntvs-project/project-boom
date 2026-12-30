@@ -208,7 +208,8 @@ class Trislator {
         if (checkButton(DIGIT_BTN_LIST[i])) {
           if (DEBUG) {
             Serial.print(F("trislator | pressed: "));
-            Serial.println('0' + i);
+            Serial.write('0' + i);
+            Serial.println();
           }
           if (phase == 2) return miss();
           user[inputIdx] = D0 + i;
@@ -272,6 +273,10 @@ class Trislator {
     Trislator(uint8_t outputOffset, uint8_t inputOffset) {
       OUTOFF = outputOffset;
       INOFF  = inputOffset;
+    }
+
+    void test() {
+      show(D8, D8, D8, D8, D8, D8, D8, D8, D8, D8);
     }
 
     void init() {

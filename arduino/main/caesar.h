@@ -54,8 +54,14 @@ class Caesar {
       INOFF  = inputOffset;
     }
 
+    void test() {
+      output.writeRange(OUTOFF, 0, 0, 0, 7, "111111111111");
+      output.write(OUTOFF, 1, 0, 1);
+    }
+
     void init() {
       Serial.println(F("caesar | init"));
+      output.write(OUTOFF, 1, 0, 0);
 
       original = random(0, 26);
       origLength = morseLength[original];
@@ -168,7 +174,7 @@ class Caesar {
       }
   
       if (buzzer.getState() == BUZZER_IDLE) {
-        buzzer.beep(duration[melodyIdx], (melodyIdx == 0) ? 2 * dah : 0, melody[melodyIdx]);
+        buzzer.beep(duration[melodyIdx], (melodyIdx == 0) ? 3 * dah : 0, melody[melodyIdx]);
         melodyIdx = (melodyIdx + 1) % 20;
       }
 

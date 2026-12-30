@@ -17,10 +17,21 @@ class MB {
       INOFF  = inputOffset;
     }
 
-    void init() {
+    void test() {
       timer.setBrightness(2);
       timer.clear();
       timer.showNumberDecEx(8888, blink ? 64 : 0, true);
+
+      output.write(OUTOFF, 0, 0, 1);
+      output.write(OUTOFF, 0, 1, 1);
+      output.write(OUTOFF, 0, 2, 1);
+      output.write(OUTOFF, 0, 3, 1);
+      output.write(OUTOFF, 0, 4, 1);
+    }
+
+    void init() {
+      timer.setBrightness(2);
+      timer.clear();
 
       setYB();
 
@@ -56,6 +67,12 @@ class MB {
       Serial.print(F("0x7A_69_6E_61::Q7F2"));
       Serial.println(F("\n-----------------"));
       Serial.println(F("  Project BOOM"));
+      #ifdef FULL
+      Serial.println(F("      FULL"));
+      #endif
+      #ifdef SINGLE
+      Serial.println(F("     SINGLE"));
+      #endif
       Serial.print  (F("     YB: "));
       Serial.print(Y);
       Serial.print(B);

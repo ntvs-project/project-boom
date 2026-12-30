@@ -37,8 +37,13 @@ class Grey {
       INOFF  = inputOffset;
     }
 
+    void test() {
+      output.writeRange(OUTOFF, 0, 0, 0, 7, "111111111111");
+    }
+
     void init() {
       Serial.println(F("grey | init"));
+      output.write(OUTOFF, 1, 0, 0);
 
       original = random(1, 15);
       Serial.print(F("grey | orig: "));
@@ -111,7 +116,7 @@ class Grey {
       }
 
       if (buzzer.getState() == BUZZER_IDLE) {
-        buzzer.beep(duration[melodyIdx], (melodyIdx == 0) ? 2 * dah : 0, melody[melodyIdx]);
+        buzzer.beep(duration[melodyIdx], (melodyIdx == 0) ? 3 * dah : 0, melody[melodyIdx]);
         melodyIdx = (melodyIdx + 1) % 8;
       }
 

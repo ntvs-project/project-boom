@@ -76,8 +76,14 @@ class Folour {
       INOFF  = inputOffset;
     }
 
+    void test() {
+      output.writeRange(OUTOFF, 0, 0, 1, 3, "111111111111");
+      output.write(OUTOFF, 1, 4, 1);
+    }
+
     void init() {
       Serial.println(F("folour | init"));
+      output.write(OUTOFF, 1, 4, 0);
 
       prev = millis();
       blinkPrev = millis();
