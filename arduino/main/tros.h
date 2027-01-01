@@ -120,7 +120,7 @@ class Tros {
           Serial.println();
 
           Serial.print(F("tros | user: "));
-          for (int i=0; i<4; i++) Serial.write(65 + user[i]);
+          for (int i=0; i<4; i++) Serial.write(ins[i] ? 'X' : 'A' + user[i]);
           Serial.println();
         }
 
